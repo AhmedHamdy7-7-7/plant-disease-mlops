@@ -2,7 +2,7 @@
 
 **New Giza University · Selected Topics · Phase 2**  
 Ahmed Hamdy (202302093) · Yasin Abdallah (202302084)  
-Submission deadline — December 13, 2026
+Submission deadline — December 12, 2026 at 11:59 PM Cairo time
 
 **Working title**  
 Leakage-Aware Evaluation and Explainability of Transfer-Learning CNNs for Potato Leaf Disease Classification Using PlantVillage.

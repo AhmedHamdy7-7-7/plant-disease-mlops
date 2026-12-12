@@ -10,7 +10,7 @@ This local Streamlit workspace runs the original two frozen classifiers and show
 Use Windows PowerShell from the repository root. The environment already contains the project dependencies. The first command after changing directory installs the small application requirements if needed.
 
 ```powershell
-Set-Location C:\Users\amao8\plant-disease-mlops
+# Start in the repository root
 .\.venv\Scripts\python.exe -m pip install -r requirements-app.txt
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
@@ -47,8 +47,8 @@ Keep the repository structure including `configs/`, `src/`, `outputs/results/sel
 Transfer the original files privately. They are excluded from Git. For comparison, bring **both** files. The earlier handover includes the champion only. Place them under the paths above or set these variables in the same PowerShell session before launch, adjusting the example directory.
 
 ```powershell
-$env:POTATOVISION_CHAMPION = 'D:\PotatoVision\66408a1fd1544946a21867f95bb9ed46.pt'
-$env:POTATOVISION_CHALLENGER = 'D:\PotatoVision\97566557a1374ec2bbc3ab74b9f50f1a.pt'
+$env:POTATOVISION_CHAMPION = "$HOME\PotatoVision\66408a1fd1544946a21867f95bb9ed46.pt"
+$env:POTATOVISION_CHALLENGER = "$HOME\PotatoVision\97566557a1374ec2bbc3ab74b9f50f1a.pt"
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
 ```
 
@@ -97,7 +97,7 @@ Do not create an empty tracking store on a portable machine. Use a trusted exist
 $env:CHECK_MLFLOW = '1'
 $env:OMP_NUM_THREADS = '2'
 .\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m src.experiments.audit
+# Use the deadline-aware verification linked below.
 ```
 
 ## Verification evidence
@@ -109,3 +109,5 @@ Rendered examples include [leaf analysis](../outputs/application_evidence/01_ana
 ## Scientific limits
 
 This is a three-class academic prototype trained on controlled PlantVillage images. It always selects one supported class, including for unrelated images. Different species, disease types, backgrounds, blur and low resolution can undermine predictions. Benchmark accuracy cannot guarantee performance on farms. Softmax scores do not guarantee correctness. Grad-CAM shows class-specific influence and cannot establish causation or precise lesion localization. Synthetic perturbations cannot replace external field evaluation. Do not use these predictions for treatment decisions.
+
+Use [protected-file verification](FINAL_SUBMISSION_CHECKLIST.md#protected-file-verification) on the original research machine. The historical snapshot predates the notebook deadline corrections.

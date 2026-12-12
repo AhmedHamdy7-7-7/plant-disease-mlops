@@ -2,7 +2,7 @@
 
 **New Giza University · Selected Topics · Phase 2**  
 Ahmed Hamdy — 202302093 · Yasin Abdallah — 202302084  
-Submission deadline — December 13, 2026
+Submission deadline — December 12, 2026 at 11:59 PM Cairo time
 
 Use the GitHub feature branch at the commit specified in HANDOVER.md. Work on your own branch. Keep the shared primary files, rankings, checkpoint and predictions unchanged. Notebook numbers 03, 04 and 06 are reserved for training and final evaluation. Choose other names for your analysis, Grad-CAM and field work. Include both students and IDs on every academic notebook and the updated paper.
 

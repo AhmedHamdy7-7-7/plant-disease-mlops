@@ -24,11 +24,11 @@ For the champion compute clean top-label ECE with ten equal bins, summed multicl
 
 ## Reproduction in the original environment
 
-From the project root in the activated environment, use the existing persistent local tracking server, original ignored checkpoints, official initialization files, CUDA and the verified handover. Run the initial audit before any experiments. The same command checks the protected snapshot on subsequent invocations.
+From the project root in the activated environment, use the existing persistent local tracking server, original ignored checkpoints, official initialization files, CUDA and the verified handover. The commands below describe the original study. Preserve completed runs. Verify the historical snapshot using the linked check before and after independent reproduction.
 
 ```powershell
 .\scripts\tracking.ps1 status
-python -m src.experiments.audit
+# Use the deadline-aware verification linked below.
 python -m scripts.run_supplementary train --seeds 42
 python -m scripts.run_supplementary inference
 python -m scripts.run_supplementary train --seeds 123 2026
@@ -36,7 +36,7 @@ python -m src.experiments.report
 python -m src.experiments.export
 $env:CHECK_MLFLOW='1'
 python -m pytest -q
-python -m src.experiments.audit
+# Use the deadline-aware verification linked below.
 ```
 
 Each successful job saves its own MLflow run ID and checksums. Rerunning verifies the specification, live completion state and files, including ignored local weights. A missing or altered completed file stops resumption. Interrupted jobs without a completion record start a fresh run in a separate directory. The protected snapshot is specific to Ahmed’s checkout. Git and the reading package omit local weights and tracking storage. For offline review, extract the supplementary ZIP with its directory structure intact and open notebooks 09 and 10. They need only the included outputs, pandas, IPython and a Python Jupyter kernel.
@@ -46,3 +46,5 @@ Each successful job saves its own MLflow run ID and checksums. Rerunning verifie
 Under `outputs/supplementary/`, `summary.csv` contains training comparisons including flagged reused validation references. `aggregate.csv` summarizes each arm separately. `paired.csv` and `contrasts.csv` use left minus right in percentage points. `confusion.csv` uses actual classes as rows. Original perfect staged confusion matrices follow uniquely from the recorded perfect validation accuracy and known class counts. `stages.csv` records phase maxima. Training loss and the training minus validation macro-F1 gap in the summary refer to the selected epoch. Training metrics reflect online batches, potentially augmented. Timing includes validation, checkpoint writes and metric logging, and excludes model setup and final uploads.
 
 `robustness.csv` contains all 50 conditions. Scores and confidence are proportions. Drops are clean minus perturbed, while confidence change is perturbed minus clean. The clean condition has level zero, followed by levels 1–3 within each transformation. Each robustness run contains a gzip CSV of aligned validation predictions with probability columns p0, p1 and p2 in early blight, late blight and healthy order. Both frozen models use float32 evaluation. The 48, 96 and 160 px bottlenecks are upsampled back to the source size before model resizing. Noise uses the same standard normal draws scaled by severity. Calibration consumes the champion’s clean probability file. The MLflow robustness time series use step zero for clean, then ordered triples matching the protocol. Use the stored per-condition table for all levels.
+
+Use [protected-file verification](FINAL_SUBMISSION_CHECKLIST.md#protected-file-verification) on the original research machine. The historical snapshot predates the notebook deadline corrections.

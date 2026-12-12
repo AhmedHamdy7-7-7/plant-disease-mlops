@@ -10,11 +10,32 @@ Phase 1 proposed the full 38-class PlantVillage benchmark. Phase 2 uses the inst
 
 We compare a lightweight CNN, MobileNetV2 and EfficientNetV2-B0 on the same potato partitions. The study asks how grouping affects estimates, whether transfer helps, where models look and whether performance carries to field photographs.
 
-[Scope](docs/PROJECT_SPEC.md) · [Protocol](docs/EXPERIMENT_PLAN.md) · [Assessment checklist](docs/REQUIREMENTS_TRACEABILITY.md) · [Data card](docs/DATA_CARD.md) · [Provisional model card](docs/MODEL_CARD.md) · [Development log](docs/DEVELOPMENT_LOG.md)
+[Scope](docs/PROJECT_SPEC.md) · [Protocol](docs/EXPERIMENT_PLAN.md) · [Assessment checklist](docs/REQUIREMENTS_TRACEABILITY.md) · [Data card](docs/DATA_CARD.md) · [Frozen model card](docs/MODEL_CARD.md) · [Development log](docs/DEVELOPMENT_LOG.md)
+
+## Results and scope
+
+| Architecture | Grouped test accuracy (%) | Grouped test macro-F1 (%) |
+|---|---:|---:|
+| Custom CNN | 96.28 ± 1.88 | 95.57 ± 0.99 |
+| MobileNetV2 | 98.76 ± 0.31 | 97.94 ± 0.68 |
+| EfficientNetV2-B0 | 99.69 ± 0.00 | 99.38 ± 0.35 |
+
+These are [means and sample SDs](outputs/results/seed_summary.csv) across seeds 42, 123 and 2026 on the same split. [Selection](outputs/results/selection.json) used mean best validation macro-F1, with the highest-scoring seed and lowest seed on ties within each architecture. The selected EfficientNet seed 42 had [99.18% individual test macro-F1](outputs/results/test_per_seed.csv) and 322/323 correct. One late-blight leaf was classified healthy. MobileNet seed 123 is the challenger.
+
+The [conventional comparison](outputs/results/random_minus_grouped.csv) repartitioned development images only. The random protocol shared 18 groups without consistent score inflation. [Supplementary validation](docs/SUPPLEMENTARY_RESULTS.md) found pretraining and partial fine-tuning gains under the tested budgets. Severe blur reduced champion macro-F1 to 75.06% versus 96.05% for MobileNet. Training seeds cannot quantify variation across farms. Controlled backgrounds, unknown specimen identities and only 23 healthy test images limit interpretation. Scientific XAI, qualitative error interpretation and external findings await Yasin’s reviewed deliverables.
+
+[Evidence audit](docs/PRE_SUBMISSION_AUDIT.md) · [Final integration and submission](docs/FINAL_SUBMISSION_CHECKLIST.md) · [Discussion](docs/DISCUSSION_GUIDE.md) · [Private recovery procedure](docs/BACKUP_RECOVERY.md)
 
 ## PotatoVision AI
 
 Explore both frozen classifiers, compare class-specific Grad-CAM maps and review the saved study results. This local academic prototype accepts potato leaf photographs. Its three-class confidence scores cannot guarantee field accuracy.
+
+**Model access.** Request the private two-model bundle from Ahmed through an authorized channel. Extract the two original files into `outputs/checkpoints/` or configure the role variables in the application guide. The earlier champion handover alone cannot run both models.
+
+- Champion v1 — `66408a1fd1544946a21867f95bb9ed46.pt`
+- Challenger v2 — `97566557a1374ec2bbc3ab74b9f50f1a.pt`
+
+Choose **CPU → Local checkpoint** to upload images without the dataset, ImageNet downloads or a tracking server. Missing or mismatched weights stop inference. Automatic mode first tries the original MLflow registry. The full verification suite requires the private research checkout, including all original checkpoints, development images, official initialization files and application dependencies.
 
 From the project root with the existing Python environment and a verified checkpoint or the original registry available, run
 
@@ -61,7 +82,14 @@ Install the [matched Windows PyTorch pair](https://pytorch.org/get-started/previ
 .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 ```
 
-Run the verification block above. No model weights are required for preparation.
+Install the application dependencies for Streamlit and its tests. For CPU-only installation follow the [application guide](docs/APPLICATION_GUIDE.md#fresh-windows-checkout).
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-app.txt
+.\.venv\Scripts\python.exe -m pip check
+```
+
+The data preparation stage does not need model weights. Restore the private artifacts before attempting the complete verification block.
 
 ## Reuse the frozen split
 
@@ -79,11 +107,7 @@ The restore command checks the ZIP digest before extracting the audited tree. St
 
 The original build used `python -m scripts.audit_data`, visual inspection and recorded decisions in configs/review.json, followed by `python -m scripts.prepare_split`. Both build commands refuse to overwrite v1. For independent reproduction use a separate fresh working directory with the same source and configs, empty data/manifests and the original archive. Compare manifest hashes with the reference version. Keep the sealed checkout unchanged.
 
-To refresh the evidence notebooks from their saved audit tables and development data, use the isolated environment.
-
-```powershell
-.\.venv\Scripts\jupyter-nbconvert.exe --to notebook --execute --inplace --ExecutePreprocessor.timeout=180 notebooks/01_data_audit.ipynb notebooks/02_preprocessing.ipynb
-```
+Open the executed notebooks as saved. Avoid in-place refreshes of archived evidence. Use a separate working copy for any independent reproduction.
 
 ## Configuration and layout
 
@@ -97,6 +121,7 @@ Use auto, cpu or cuda for the device. Keep workers at zero on Windows until guar
 
 - data/raw and data/external are local only. Versioned partitions are under data/manifests/v1.
 - src/data and src/utils contain the input pipeline. src/models, src/training, src/evaluation and src/mlops implement the research workflow. Run scripts as modules from the root.
+- `src/experiments/` and `configs/supplementary/` define post-primary validation studies. `app.py`, `src/application/` and `.streamlit/config.toml` implement the local interface. Documentation is in `docs/` and tests are in `tests/`.
 - notebooks contains executed workflows with real outputs. outputs holds figures, metrics, local checkpoints and MLflow evidence.
 - references preserves course materials. Check redistribution rights before sharing. paper is reserved for the updated paper.
 
@@ -104,22 +129,25 @@ Use auto, cpu or cuda for the device. Keep workers at zero on Windows until guar
 
 Use the [shared repository](https://github.com/AhmedHamdy7-7-7/plant-disease-mlops) and one feature branch per contributor. Each student uses their own GitHub identity and verified commit email, commits their own work and requests peer review. Link changes to the assessment checklist. Review diffs for secrets, data and oversized artifacts before staging. Never backfill contributions. Record the commit and manifest hash with each experiment.
 
-Run tests before merge and rerun notebooks from a clean kernel with outputs saved. For final evaluation retain the original execution and use saved predictions for downstream reporting. Never repeat a locked test for a notebook refresh. Follow the [submission and discussion checklist](docs/REQUIREMENTS_TRACEABILITY.md) before the deadline.
+Run tests before merge. Authors should save outputs for their new analysis notebooks without rerunning protected workflows. For final evaluation retain the original execution and use saved predictions for downstream reporting. Never repeat a locked test for a notebook refresh. Follow the [submission and discussion checklist](docs/FINAL_SUBMISSION_CHECKLIST.md) before the deadline.
 
 ## Local tracking and experiment reproduction
 
 Run PowerShell from the repository root. The local server uses http://127.0.0.1:5000 with SQLite in mlflow.db and served artifacts under mlartifacts. Keep both together and private. The helper writes a process record and logs to tmp. Use start only if status shows the server is offline. Stop only after all clients have finished logging.
 
 ```powershell
-.\scripts\tracking.ps1 status
-.\scripts\tracking.ps1 start
-# When all tracking activity has ended
-.\scripts\tracking.ps1 stop
+if (Get-NetTCPConnection -LocalPort 5000 -State Listen -ErrorAction SilentlyContinue) {
+    .\scripts\tracking.ps1 status
+} elseif ((Test-Path .\mlflow.db) -and (Test-Path .\mlartifacts)) {
+    .\scripts\tracking.ps1 start
+} else {
+    Write-Warning 'Original store unavailable. Use local checkpoints.'
+}
 ```
 
 For analysis, use the stored output tables and executed notebooks. For Yasin, follow [the integration guide](docs/YASIN_INTEGRATION.md) and use the ZIP supplied separately. The Git repository excludes raw images, weights and the local tracking database.
 
-**Independent reproduction only.** Use a separate clean checkout of the implementation commit listed in HANDOVER.md, with the v1 manifests restored as above, a fresh local tracking backend and no outputs/results directory. Do not delete the existing archive of evidence. Use the same Python environment, GPU and tracking settings, and start the local server before training. Run in order. No changes to the protocol are permitted after selection.
+**Independent reproduction only.** Use a separate clean checkout of the audited implementation revision `f95d56d`, with the v1 manifests restored as above, a separate empty tracking backend and fresh output paths for generated results. Do not delete the existing archive of evidence. Use the same Python environment, GPU and tracking settings, and start the isolated server before training with `.\scripts\tracking.ps1 start` only on a separate reproduction machine. The archived run sequence below writes evidence. Never run it on the submission checkout. Run in order. No changes to the protocol are permitted after selection.
 
 ```powershell
 $env:PYTHONIOENCODING = 'utf-8'
@@ -138,7 +166,7 @@ $env:MLFLOW_DISABLE_AGENT_HINT = '1'
 .\.venv\Scripts\python.exe -m scripts.summarize
 ```
 
-Training resumes by skipping confirmed completed runs, restarting an interrupted fit from its original seed with a new run ID. Best checkpoints are saved atomically. A CUDA allocation failure in benchmarking retries all profiles at 8 and then 4. A primary failure stops the sequence. Keep the same batch size across a reported matrix. Exact bitwise reproducibility across devices is not guaranteed. The selection file disables further training. During evaluation, reissuing final-test after interruption reuses completed prediction files and verifies checksums. Never rerun a completed test to revise a model.
+Training resumes by skipping confirmed completed runs, restarting an interrupted fit from its original seed with a new run ID. Best checkpoints are saved atomically. A CUDA allocation failure in benchmarking retries all profiles at 8 and then 4. A primary failure stops the sequence. Keep the same batch size across a reported matrix. Exact bitwise reproducibility across devices is not guaranteed. The selection file disables further primary training. During evaluation, reissuing final-test after interruption reuses completed prediction files and verifies checksums. Never rerun a completed test to revise a model.
 
 With the local registry running, the following loads the selected champion and the runner-up as CPU PT2 modules for inference on **preprocessed float32 NCHW** tensors. The portable eager checkpoint is the appropriate interface for convolution hooks.
 
@@ -151,6 +179,6 @@ champion = mlflow.pytorch.load_model("models:/PotatoDiseaseClassifier@champion")
 challenger = mlflow.pytorch.load_model("models:/PotatoDiseaseClassifier@challenger")
 ```
 
-Run offline tests with `python -m pytest -q`. To include the three read-only integration tests after registration, set `$env:CHECK_MLFLOW='1'` first and use Ahmed's local server with its original artifacts and checkpoints. No test creates a synthetic tracking run.
+Run offline tests with `python -m pytest -q`. To include all live registry tests after registration, set `$env:CHECK_MLFLOW='1'` first and use Ahmed's local server with its original artifacts and checkpoints. No test creates a synthetic tracking run.
 
 After capturing screenshots in outputs/mlflow_evidence, create the transfer bundle once with `python -m scripts.package_handover`. It refuses to replace an existing bundle. Use `python -m scripts.verify_handover` to check an extracted copy.

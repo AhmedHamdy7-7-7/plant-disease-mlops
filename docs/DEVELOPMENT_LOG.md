@@ -2,7 +2,9 @@
 
 **New Giza University · Selected Topics · Phase 2**  
 Ahmed Hamdy (202302093) · Yasin Abdallah (202302084)  
-Submission deadline — December 13, 2026
+Submission deadline — December 12, 2026 at 11:59 PM Cairo time
+
+This log preserves the early project state. Use [current traceability](REQUIREMENTS_TRACEABILITY.md) for the submission status.
 
 ## 2026-12-12 • Stage 1 (historical record, superseded by the data preparation update)
 

@@ -2,42 +2,30 @@
 
 **New Giza University · Selected Topics · Phase 2**  
 Ahmed Hamdy (202302093) · Yasin Abdallah (202302084)  
-Submission deadline — December 13, 2026
+Submission deadline — December 12, 2026 at 11:59 PM Cairo time
 
-Authority is the [Phase 2 brief](../references/ST_Project_Phase2_Brief%20%281%29.pdf), especially the workflow on page 2 and rubric and submission rules on page 3. IDs below follow the grading table. This matrix describes planned evidence. Data preparation covers A–C. Training and submission evidence are pending. No marks or experimental outcomes are claimed.
+The [brief](../references/ST_Project_Phase2_Brief%20%281%29.pdf) defines the required workflow on page 2 and grading and submission on page 3. This register summarizes the verified baseline at main revision `f95d56d`. It assigns no marks. The [examiner audit](PRE_SUBMISSION_AUDIT.md) lists precise files, checks and owners. Follow the [final checklist](FINAL_SUBMISSION_CHECKLIST.md) after integrating any additional work.
 
-## Evidence available on December 12
+## Assessment evidence
 
-- Criterion 1. [Audit](../notebooks/01_data_audit.ipynb), [preprocessing](../notebooks/02_preprocessing.ipynb), [inventory](../data/manifests/images.csv), [duplicate groups](../data/manifests/duplicate_groups.csv), [visual decisions](../configs/review.json), [split hashes](../data/manifests/v1/lock.json) and [checks](../outputs/metrics/audit.json). Missing specimen metadata limits the claim.
-- Criterion 2. Settings and real input checks exist. Training and comparison remain pending.
-- Criterion 6. Local code, environment, README and two executed notebooks exist. GitHub publication and individual contributions remain pending.
-- Criterion 8. The team confirmed that the revised review contains the feedback. Retain both students' names and IDs in the final paper. All experiment-dependent sections are pending.
-- Criteria 3–5 and 7 require actual model runs. There is no evaluation, alias or XAI evidence yet.
+| Criterion | Points | Verified implementation | Remaining action |
+|---|---:|---|---|
+| 1. Data audit and split | 3 | [Audit](../notebooks/01_data_audit.ipynb), [preprocessing](../notebooks/02_preprocessing.ipynb), [lock](../data/manifests/v1/lock.json). 2,152 valid images, 72 multi-image components, 1,506 / 323 / 323, zero known group crossings. Training-only weights and stochastic transforms. | Ahmed verified. Both explain absent specimen IDs, possible residual similarity and the authorized potato subset. |
+| 2. Baseline and main models | 3 | [CNN](../notebooks/03_baseline_cnn.ipynb), [transfer](../notebooks/04_transfer_learning.ipynb), [ranking](../outputs/results/validation_ranking.csv). Three seeds for each of LeafCNN, MobileNetV2 and EfficientNetV2-B0. Both transfer models beat baseline mean macro-F1. | Ahmed verified. Keep conventional and supplementary fits outside selection. |
+| 3. Evaluation | 3 | [Final notebook](../notebooks/06_final_evaluation.ipynb), [fixed selection](../outputs/results/selection.json), [seed table](../outputs/results/test_per_seed.csv), [dispersion](../outputs/results/seed_summary.csv), [reports](../outputs/results/classification_reports.json). One frozen campaign across nine checkpoints. Champion correct on 322/323. | Quantitative checks passed. Yasin must review the actual late-blight → healthy error with uncertainty and supporting figures. |
+| 4. MLflow Tracking | 2 | [Original runs and screenshots](../outputs/mlflow_evidence/) and [supplementary evidence](../outputs/supplementary/evidence/). 53 active records, 52 finished and one benchmark closure failure. All 33 training runs finished. | Ahmed verified. Retain originals. Log and export actual scientific XAI evidence separately after review. |
+| 5. Model Registry | 2 | [Mapping](../outputs/mlflow_evidence/registry.csv), [aliases](../outputs/mlflow_evidence/05_aliases.png), [reload tests](../tests/test_tracking.py). Champion EfficientNetV2-B0 seed 42 v1 and challenger MobileNetV2 seed 123 v2 matched checkpoints. | Ahmed verified. Preserve both aliases and demonstrate champion identity in the XAI report. |
+| 6. GitHub | 2 | [README](../README.md), [source](../src/), [seven executed notebooks](../notebooks/) with 31 code cells containing outputs and no saved errors. Merged application present. | Partial. Confirm grader access to the private repository and Yasin’s original commits under his account on final main. |
+| 7. Explainable AI | 3 | [Application adapter](../src/application/explanations.py) and [paired demo](../outputs/application_evidence/02_comparison.png) demonstrate the method. | Yasin pending. Supply champion test-set global and local views, correct cases and error, domain and shortcut review, a measured sanity check and limitations. Both defend the figures. |
+| 8. Updated paper | 2 | [Revised review](../references/Plant_Disease_Literature_Review_revised%20%283%29.pdf) and [results summary](SUPPLEMENTARY_RESULTS.md) are inputs. | Yasin pending. Deliver the updated PDF with feedback addressed, Methodology, Results, Explainability, Limitations, Conclusion and IEEE references. Ahmed verify all numbers and both student IDs. |
 
-## Grading matrix
+## Beyond the primary workflow
 
-| ID | Criterion | Points | Planned implementation | Expected artifact | Verification |
-|---|---|---:|---|---|---|
-| 1 | Data audit and leakage-safe split | 3 | A–C in src/data. Inventory missing, unreadable and duplicate files, labels and repeated subjects. Group confirmed relationships, stratify with fixed seed, seal test and fit only on train. | Audit notebook, data card, review log, immutable hashed manifests and class/ratio table | Reconcile every row and exclusion. Reproduce hashes, verify coverage and zero group, known subject and SHA-256 crossings. Inspect augmentation, weights and fit inputs. |
-| 2 | Baseline and main models | 3 | D–E in src/models and src/training. Scratch CNN first, then pretrained MobileNetV2 and EfficientNetV2-B0 per review §2.3. Compare fairly and tune only on validation. | Three model profiles, executed notebooks, run histories and checkpoints | Check initialization, layer freezes, common manifest hashes, budgets, seeds and validation selection. Measure whether each beats baseline and disclose failures. |
-| 3 | Evaluation | 3 | F in src/evaluation. One frozen test campaign, multiclass metrics including accuracy, macro-F1, per-class recall and applicable ROC-AUC, seed mean ± SD, error review. | Freeze record, predictions, tables, confusion matrices, curves and error panels under outputs | Check freeze predates test, one result per sample per checkpoint. Recompute metrics from predictions and verify class support and dispersion. Detection mAP does not apply. |
-| 4 | MLflow experiment tracking | 2 | Track every training attempt across D–E and link F in src/mlops. Persist parameters, environment, metrics, figures and models. | SQLite store, local artifacts, exported run table and actual run screenshots in outputs/mlflow_evidence | Match run IDs to configs, manifests, Git revision, duration, curves and retrievable artifacts. Check test predictions and persistence after restart. |
-| 5 | MLflow Model Registry | 2 | After F register the validation-ranked best and runner-up. Assign champion and challenger aliases. Load by alias for G. | Version and alias mapping, registry screenshot and reload notebook | Compare versions to pre-test ranking and source runs. Resolve champion by alias after restart and verify predictions on validation input. |
-| 6 | GitHub repository | 2 | Maintain shared versioned code, documentation, README and executed notebooks. Each original member authors their own changes. Publish only when authorized. | Accessible GitHub link, genuine member history, saved notebook outputs and setup instructions | Rebuild from clean checkout, inspect outputs and commit authors, check instructor access and deadline revision. Local scaffold only so far. |
-| 7 | Explainable AI | 3 | G in src/xai. Grad-CAM for registered champion on test samples, global class views and individual successes/errors, domain review and shortcut checks. | Executed XAI notebook, labeled panels, class summaries, randomized-weight and stability comparisons, limitations | Verify target layer and alias, align IDs and probabilities with F, inspect lesions versus background, assess both sanity checks and disclose limits. |
-| 8 | Updated paper | 2 | Preserve Phase 1, retain the feedback already incorporated in Phase 1, revise scope and add Methodology, Results, Explainability, Limitations and Conclusion with IEEE references. | Updated PDF in paper with both students’ names and IDs | Preserve the revised review, verify citations, figures and numbers against actual runs and inspect rendered PDF. Defer Results and Conclusion until evidence exists. |
-| | Total | 20 | | | |
+- [Conventional split comparison](../outputs/results/random_minus_grouped.csv) used only development images. The split shared 18 groups. Best validation macro-F1 showed no consistent inflation. The comparison cannot isolate a causal effect.
+- [Ablations](../notebooks/09_ablation_studies.ipynb) covered 15 additional fits. [Robustness and calibration](../notebooks/10_robustness_and_calibration.ipynb) covered 50 model-condition combinations and descriptive champion calibration. All are post-primary exploratory validation analyses.
+- [PotatoVision AI](APPLICATION_GUIDE.md) supports both verified aliases, portable fallback, CPU/CUDA inference, Grad-CAM, comparison and saved research dashboards. [Application checks](../outputs/application_evidence/verification.json) and [tests](../tests/test_application.py) document the engineering work. The full environment passed 89 tests at audit.
+- Independent field evaluation remains a Phase 1 commitment for Yasin. Document provenance, compatible labels, support, overlap checks and outcomes or explicitly disclose the gap. Synthetic distortions do not establish field validity.
 
-## Other mandatory gates
+## Submission gates
 
-| Brief location | Action | Evidence and verification |
-|---|---|---|
-| §1, §6 | Retain Phase 1 group, research point and confirmed dataset. Confirm any registration mismatch with the instructor before starting data work. | Compare roster and dataset registration with the review and documented potato permission. Keep confirmation with project records. |
-| §3 diagram | Follow audit → split → train-only preprocessing → baseline → two main models → test once → register → XAI. Use GitHub throughout once authorized and MLflow for every run. | Review chronological commits, manifest provenance, freeze record and run times. Do not reopen test for selection. |
-| §4 method table | Use one image-classification method. Other modalities and their alternatives are outside this task. | Confirm Grad-CAM is applied to the champion, with evidence reliability discussed. |
-| §5 deliverables, §6 submission | One group submission on Moodle containing GitHub link, updated paper PDF and MLflow screenshots. Include exported run table with repository evidence. | Designate one submitter. Verify links, saved outputs, attachments and receipt before the official cutoff. No late submissions. Repository is assessed as it stands at the deadline. Team-confirmed deadline is December 13, 2026. Check the Moodle cutoff time. |
-| §5–6 discussion | Every member discusses their own code, results and XAI figures with the instructor. | Rehearse individual walkthroughs tied to genuine commits and artifacts. Inability to explain work may lower the individual grade. |
-
-## Additional research commitments
-
-The [experiment plan](EXPERIMENT_PLAN.md) extends the rubric with a development-only random comparison, resource measurements and conditional external testing. Verify that diagnostic runs are excluded from promotion, latency includes hardware and timing conditions, and the external report has provenance, compatible labels and overlap checks. If no eligible data exist, document the unanswered question. Approximate leaf-mask analysis is optional.
+One designated group member submits the private repository link with verified instructor access, the final PDF and MLflow screenshots on Moodle. Keep the full run exports available and include them where the upload permits. Reopen the submitted artifacts and save the receipt before the cutoff. Each student must explain their own implementation, results and the scientific XAI figures. See the [discussion guide](DISCUSSION_GUIDE.md).
