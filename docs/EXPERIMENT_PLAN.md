@@ -1,10 +1,10 @@
-# Prospective experiment plan
+# Experiment protocol and execution record
 
 **New Giza University · Selected Topics · Phase 2**  
 Ahmed Hamdy (202302093) · Yasin Abdallah (202302084)  
 Submission deadline — December 13, 2026
 
-Follow the Phase 2 brief, §§3–4. The YAML values are initial settings. Record any revisions and their validation rationale before final evaluation. Do not select a winner in advance.
+Follow the Phase 2 brief, §§3–4. The training settings were fixed after the GPU check. Selection uses validation data exclusively.
 
 ## A. Audit completed
 
@@ -18,7 +18,7 @@ The read-only manifests include paths, class indices, component keys and hashes.
 
 ### Development-only comparison
 
-Use the same pooled train + validation rows. Compare the primary grouped allocation to a stratified image-level random split (seed 42, matching validation size). In this explicitly isolated diagnostic, grouping is ignored to measure the conventional protocol's overlap. Report crossed groups, hashes and class mix. Never contaminate the primary protocol. Hold architecture, hyperparameters, seed list and budgets fixed, recompute train-only quantities in each arm, and report paired validation macro-F1 differences (random minus grouped). Keep diagnostic checkpoints and scores out of tuning, promotion and final testing. If overlaps are absent, say so. Differences include sampling effects.
+Use the same pooled train + validation rows. Compare the primary grouped allocation to a stratified image-level random split (seed 42, matching validation size). Class-specific random splits use the same split seed 42, preserve the exact original counts, and operate only on the pooled development manifests. The primary grouped fits are reused as controls. In this explicitly isolated diagnostic, grouping is ignored to measure the conventional protocol's overlap. Report crossed groups, hashes and class mix. Never contaminate the primary protocol. Hold architecture, hyperparameters, seed list and budgets fixed, recompute train-only quantities in each arm, and report paired validation macro-F1 differences (random minus grouped). Keep diagnostic checkpoints and scores out of tuning, promotion and final testing. If overlaps are absent, say so. Differences include sampling effects.
 
 ## C. Preprocess
 
@@ -26,7 +26,15 @@ The implemented loaders convert to RGB and use the same 224 × 224 full-frame ge
 
 ## D–E. Baseline and main comparisons
 
-Train the small scratch CNN first. Use all layers, initial learning rate 0.001 and a proposed 15-epoch ceiling. Compare each ImageNet backbone in the [model card](MODEL_CARD.md) with a new three-class head. Freeze backbone parameters and batch normalization statistics for up to 5 epochs at 0.001. Restore the best head-stage checkpoint and unfreeze the last feature block plus head for up to 10 epochs at 0.0001. Document exact layer names and trainable counts before runs. Keep frozen layers in evaluation mode.
+### Executed design
+
+The scratch network has three convolution, normalization, ReLU and pooling blocks, global pooling, dropout 0.3 and a three-way linear layer. The ImageNet classifiers were restored strictly before replacing the final head. Frozen backbones stay in eval mode. For MobileNetV2, fine-tune features.17 and features.18 with the classifier. For EfficientNetV2-B0, fine-tune blocks[-1], conv_head and bn2 with the classifier. Both use fresh AdamW and gradient scaler state at the second stage. The staged tenfold LR reduction was the only schedule. Benchmarking verified parameter changes, finite loss and validation execution at 16. All comparative fits used 16. No hyperparameter search was performed.
+
+The logged epoch loss is the sum of weighted per-image negative log likelihoods divided by the sum of target weights. Accuracy and macro-F1 use unweighted argmax predictions. Validation uses mixed precision with the same CUDA autocast policy across runs. Final inference uses float32 without autocast. Random streams are seeded per fit, with a separate seeded generator for loader order. Backend kernels may introduce variation.
+
+### Prespecified schedule
+
+Train the small scratch CNN first. Use all layers, initial learning rate 0.001 and a 15-epoch ceiling. Compare each ImageNet backbone in the [model card](MODEL_CARD.md) with a new three-class head. Freeze backbone parameters and batch normalization statistics for up to 5 epochs at 0.001. Restore the best head-stage checkpoint and unfreeze the final modules specified above for up to 10 epochs at 0.0001. Document exact layer names and trainable counts before runs. Keep frozen layers in evaluation mode.
 
 Use AdamW, weight decay 0.0001, weighted cross-entropy, batch 16 and automatic CUDA mixed precision when supported. Use seeds 42, 123 and 2026. Record worker seeds, package versions and nondeterminism. On 4 GB, use zero loader workers initially. If memory fails, document it and use a common fallback batch of eight across comparative runs. Guard Windows entry points with `if __name__ == "__main__"` and use top-level worker functions.
 
@@ -46,17 +54,17 @@ For the frozen champion, evaluate separately on licensed, independently sourced 
 
 ## Tracking throughout and registry after F
 
-From the repository root, use the same local SQLite backend for tracking and registry. Keep the database and served artifacts persistent and private.
+Use scripts/tracking.ps1 as described in the README. From the repository root, use the same local SQLite backend for tracking and registry. Keep the database and served artifacts persistent and private.
 
 ```powershell
-.\.venv\Scripts\mlflow.exe server --host 127.0.0.1 --port 5000 --backend-store-uri sqlite:///mlflow.db --artifacts-destination ./mlartifacts
+.\.venv\Scripts\mlflow.exe server --host 127.0.0.1 --port 5000 --workers 1 --backend-store-uri sqlite:///mlflow.db --artifacts-destination ./mlartifacts
 ```
 
 Point clients at the configured HTTP URI. Before training verify backend persistence after restart, served artifact access and registry support. For every real training attempt log architecture and weights, dataset version and manifest digest, protocol, seed, resolved hyperparameters, Git SHA when available and dirty state, environment and device, start/end and duration, train/validation epoch metrics, curves, checkpoints and a loadable model with preprocessing and signature. Preserve failure status and diagnostics. Link final evaluation runs to frozen training IDs and record actual test metrics, predictions, matrices and error artifacts.
 
-Register the preselected two versions of potato-classifier. Set aliases champion and challenger from the signed-off validation ranking. Resolve `models:/potato-classifier@champion` for XAI, verify version and artifact identity and reproduce saved predictions on a fixed validation example. Export the run table and capture genuine run and registry screenshots in outputs/mlflow_evidence. Verify alias resolution after server restart.
+Register the preselected two versions of PotatoDiseaseClassifier. Set aliases champion and challenger from the signed-off validation ranking. Resolve `models:/PotatoDiseaseClassifier@champion` for XAI, verify version and artifact identity and reproduce saved predictions on a fixed validation example. Export the run table and capture genuine run and registry screenshots in outputs/mlflow_evidence. Verify alias resolution after server restart.
 
-## G. Grad-CAM
+## G. Grad-CAM · assigned to Yasin
 
 Use native PyTorch hooks on the champion's last spatial convolution. In evaluation mode retain gradients of the predicted logit, spatially average gradients per channel, weight activations, apply ReLU and resize to input coordinates. Record layer, target, interpolation and normalization, flag constant maps. Select correct and incorrect cases deterministically by true class and stable sample ID from saved predictions. Report empty strata. Show original, heatmap and overlay with both labels and class probabilities.
 

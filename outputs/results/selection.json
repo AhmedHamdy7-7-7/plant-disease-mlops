@@ -1,0 +1,794 @@
+{
+  "policy": "Rank by mean best validation macro-F1, fewer parameters then profile. Represent each profile by highest validation macro-F1, lowest seed on ties. Use argmax over logits in the fixed three-class order.",
+  "git": {
+    "commit": "ad49632d723c4d7a604206921166603275105ff1",
+    "dirty": true,
+    "branch": "feature/training-mlops"
+  },
+  "created_utc": "2026-12-12T03:17:54.053854+00:00",
+  "split": {
+    "settings": {
+      "protocol": "stratified_group",
+      "seed": 42,
+      "fractions": {
+        "train": 0.7,
+        "validation": 0.15,
+        "test": 0.15
+      },
+      "inventory_sha256": "58771cd33654c8da6ef41ef86502ab714a071f5a085bb3e4afc3082e9c2747f7",
+      "review_sha256": "e918dbe84345bba30ea99dc3bb055ae277417d3de2aa13334262dc91b5717ebe"
+    },
+    "sha256": {
+      "train": "2a8942c5f1b8d6d30459ea15b67a489c68f1ddc137b0917f0a21a926cf1d5368",
+      "validation": "c6cf0445b70a17f70107fcf80131074ecd0e8196a691a2cc62368e69e1d07794",
+      "test": "e613e9d2ad4cc81675d9916545f9f8fdba5de3aeab78d73e9b6fe2a570b87948"
+    }
+  },
+  "mapping": {
+    "Potato___Early_blight": 0,
+    "Potato___Late_blight": 1,
+    "Potato___healthy": 2
+  },
+  "configs": {
+    "baseline": {
+      "data": {
+        "classes": [
+          "Potato___Early_blight",
+          "Potato___Late_blight",
+          "Potato___healthy"
+        ],
+        "num_classes": 3,
+        "image_size": [
+          224,
+          224
+        ]
+      },
+      "split": {
+        "protocol": "stratified_group",
+        "seed": 42,
+        "fractions": {
+          "train": 0.7,
+          "validation": 0.15,
+          "test": 0.15
+        }
+      },
+      "runtime": {
+        "device": "auto",
+        "batch_size": 16,
+        "fallback_batch_size": 8,
+        "minimum_batch_size": 4,
+        "num_workers": 0,
+        "amp": "auto"
+      },
+      "training": {
+        "seeds": [
+          42,
+          123,
+          2026
+        ],
+        "optimizer": "AdamW",
+        "loss": "weighted_cross_entropy",
+        "weight_decay": 0.0001,
+        "patience": 3,
+        "selection_metric": "validation_macro_f1",
+        "frozen": {
+          "lr": 0.001,
+          "epochs": 5
+        },
+        "fine_tune": {
+          "lr": 0.0001,
+          "epochs": 10
+        }
+      },
+      "mlflow": {
+        "tracking_uri": "http://127.0.0.1:5000",
+        "experiment": "potato-leaf",
+        "registered_model": "PotatoDiseaseClassifier"
+      },
+      "model": {
+        "architecture": "lightweight_cnn",
+        "weights": null,
+        "schedule": "scratch",
+        "scratch": {
+          "lr": 0.001,
+          "epochs": 15
+        }
+      }
+    },
+    "mobilenetv2": {
+      "data": {
+        "classes": [
+          "Potato___Early_blight",
+          "Potato___Late_blight",
+          "Potato___healthy"
+        ],
+        "num_classes": 3,
+        "image_size": [
+          224,
+          224
+        ]
+      },
+      "split": {
+        "protocol": "stratified_group",
+        "seed": 42,
+        "fractions": {
+          "train": 0.7,
+          "validation": 0.15,
+          "test": 0.15
+        }
+      },
+      "runtime": {
+        "device": "auto",
+        "batch_size": 16,
+        "fallback_batch_size": 8,
+        "minimum_batch_size": 4,
+        "num_workers": 0,
+        "amp": "auto"
+      },
+      "training": {
+        "seeds": [
+          42,
+          123,
+          2026
+        ],
+        "optimizer": "AdamW",
+        "loss": "weighted_cross_entropy",
+        "weight_decay": 0.0001,
+        "patience": 3,
+        "selection_metric": "validation_macro_f1",
+        "frozen": {
+          "lr": 0.001,
+          "epochs": 5
+        },
+        "fine_tune": {
+          "lr": 0.0001,
+          "epochs": 10
+        }
+      },
+      "mlflow": {
+        "tracking_uri": "http://127.0.0.1:5000",
+        "experiment": "potato-leaf",
+        "registered_model": "PotatoDiseaseClassifier"
+      },
+      "model": {
+        "architecture": "mobilenet_v2",
+        "weights": "MobileNet_V2_Weights.IMAGENET1K_V2",
+        "schedule": "transfer"
+      }
+    },
+    "efficientnetv2": {
+      "data": {
+        "classes": [
+          "Potato___Early_blight",
+          "Potato___Late_blight",
+          "Potato___healthy"
+        ],
+        "num_classes": 3,
+        "image_size": [
+          224,
+          224
+        ]
+      },
+      "split": {
+        "protocol": "stratified_group",
+        "seed": 42,
+        "fractions": {
+          "train": 0.7,
+          "validation": 0.15,
+          "test": 0.15
+        }
+      },
+      "runtime": {
+        "device": "auto",
+        "batch_size": 16,
+        "fallback_batch_size": 8,
+        "minimum_batch_size": 4,
+        "num_workers": 0,
+        "amp": "auto"
+      },
+      "training": {
+        "seeds": [
+          42,
+          123,
+          2026
+        ],
+        "optimizer": "AdamW",
+        "loss": "weighted_cross_entropy",
+        "weight_decay": 0.0001,
+        "patience": 3,
+        "selection_metric": "validation_macro_f1",
+        "frozen": {
+          "lr": 0.001,
+          "epochs": 5
+        },
+        "fine_tune": {
+          "lr": 0.0001,
+          "epochs": 10
+        }
+      },
+      "mlflow": {
+        "tracking_uri": "http://127.0.0.1:5000",
+        "experiment": "potato-leaf",
+        "registered_model": "PotatoDiseaseClassifier"
+      },
+      "model": {
+        "architecture": "tf_efficientnetv2_b0",
+        "weights": "tf_efficientnetv2_b0.in1k",
+        "schedule": "transfer"
+      }
+    }
+  },
+  "runs": [
+    {
+      "profile": "baseline",
+      "architecture": "lightweight_cnn",
+      "seed": 42,
+      "kind": "primary",
+      "batch": 16,
+      "weights": "scratch",
+      "class_weights": [
+        0.7171428203582764,
+        0.7171428203582764,
+        4.735848903656006
+      ],
+      "pretrained_sha256": "none",
+      "mapping": {
+        "Potato___Early_blight": 0,
+        "Potato___Late_blight": 1,
+        "Potato___healthy": 2
+      },
+      "dataset": "https://www.kaggle.com/datasets/emmarex/plantdisease",
+      "version": "31503970274c82dd26ddb1decb8cf3e7d49bc0420b4281b23abc0201bffce097",
+      "manifest_sha256": "f8a23716a3d0128ad1f7a7769a3217e50abb953b290732c3ac9baa574bdf85c9",
+      "split_seed": 42,
+      "protocol": "stratified_group",
+      "shared_groups": 0,
+      "device": "cuda",
+      "amp": true,
+      "target_layer": "features.2.0",
+      "parameters": 23891,
+      "transforms": "Compose(\n    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)\n    RandomHorizontalFlip(p=0.5)\n    ColorJitter(brightness=(0.94, 1.06), contrast=(0.94, 1.06), saturation=None, hue=None)\n    ToTensor()\n    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])\n)",
+      "optimizer": "AdamW",
+      "loss": "weighted_cross_entropy",
+      "patience": 3,
+      "weight_decay": 0.0001,
+      "image_size": [
+        224,
+        224
+      ],
+      "commit": "08dbc100d4772439a54b8236a247f3f3c92b57d5",
+      "dirty": true,
+      "branch": "feature/training-mlops",
+      "scratch_trainable": 23891,
+      "scratch_lr": 0.001,
+      "scratch_epochs": 15,
+      "best_val_macro_f1": 0.9749840900503153,
+      "best_val_accuracy": 0.9814241486068112,
+      "best_epoch": 11,
+      "duration_s": 150.41062619996956,
+      "peak_allocated_mib": 178.77197265625,
+      "run_id": "6c1aaba73f8a4f32b3965a7b3b70c75f",
+      "best_stage": "scratch",
+      "epochs": 14,
+      "config_sha256": "5760e28ad16431356880f43d0821f60b303a100d1f20c7079cd4335ab79dff63",
+      "checkpoint": "outputs/checkpoints/6c1aaba73f8a4f32b3965a7b3b70c75f.pt",
+      "checkpoint_sha256": "cc1fbf508590d04d79566480adcadd1954592dd8208e823cd226aefbd466b09c",
+      "checkpoint_bytes": 105073
+    },
+    {
+      "profile": "baseline",
+      "architecture": "lightweight_cnn",
+      "seed": 123,
+      "kind": "primary",
+      "batch": 16,
+      "weights": "scratch",
+      "class_weights": [
+        0.7171428203582764,
+        0.7171428203582764,
+        4.735848903656006
+      ],
+      "pretrained_sha256": "none",
+      "mapping": {
+        "Potato___Early_blight": 0,
+        "Potato___Late_blight": 1,
+        "Potato___healthy": 2
+      },
+      "dataset": "https://www.kaggle.com/datasets/emmarex/plantdisease",
+      "version": "31503970274c82dd26ddb1decb8cf3e7d49bc0420b4281b23abc0201bffce097",
+      "manifest_sha256": "f8a23716a3d0128ad1f7a7769a3217e50abb953b290732c3ac9baa574bdf85c9",
+      "split_seed": 42,
+      "protocol": "stratified_group",
+      "shared_groups": 0,
+      "device": "cuda",
+      "amp": true,
+      "target_layer": "features.2.0",
+      "parameters": 23891,
+      "transforms": "Compose(\n    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)\n    RandomHorizontalFlip(p=0.5)\n    ColorJitter(brightness=(0.94, 1.06), contrast=(0.94, 1.06), saturation=None, hue=None)\n    ToTensor()\n    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])\n)",
+      "optimizer": "AdamW",
+      "loss": "weighted_cross_entropy",
+      "patience": 3,
+      "weight_decay": 0.0001,
+      "image_size": [
+        224,
+        224
+      ],
+      "commit": "08dbc100d4772439a54b8236a247f3f3c92b57d5",
+      "dirty": true,
+      "branch": "feature/training-mlops",
+      "scratch_trainable": 23891,
+      "scratch_lr": 0.001,
+      "scratch_epochs": 15,
+      "best_val_macro_f1": 0.9737196526670212,
+      "best_val_accuracy": 0.9721362229102167,
+      "best_epoch": 8,
+      "duration_s": 107.64013840002008,
+      "peak_allocated_mib": 178.64697265625,
+      "run_id": "320237ceab3a40ff9095634e91171af8",
+      "best_stage": "scratch",
+      "epochs": 11,
+      "config_sha256": "5760e28ad16431356880f43d0821f60b303a100d1f20c7079cd4335ab79dff63",
+      "checkpoint": "outputs/checkpoints/320237ceab3a40ff9095634e91171af8.pt",
+      "checkpoint_sha256": "75789d59a8d648271a04e5049fc7429100bf9c88c9047e7b45fb9f2a013706a7",
+      "checkpoint_bytes": 105073
+    },
+    {
+      "profile": "baseline",
+      "architecture": "lightweight_cnn",
+      "seed": 2026,
+      "kind": "primary",
+      "batch": 16,
+      "weights": "scratch",
+      "class_weights": [
+        0.7171428203582764,
+        0.7171428203582764,
+        4.735848903656006
+      ],
+      "pretrained_sha256": "none",
+      "mapping": {
+        "Potato___Early_blight": 0,
+        "Potato___Late_blight": 1,
+        "Potato___healthy": 2
+      },
+      "dataset": "https://www.kaggle.com/datasets/emmarex/plantdisease",
+      "version": "31503970274c82dd26ddb1decb8cf3e7d49bc0420b4281b23abc0201bffce097",
+      "manifest_sha256": "f8a23716a3d0128ad1f7a7769a3217e50abb953b290732c3ac9baa574bdf85c9",
+      "split_seed": 42,
+      "protocol": "stratified_group",
+      "shared_groups": 0,
+      "device": "cuda",
+      "amp": true,
+      "target_layer": "features.2.0",
+      "parameters": 23891,
+      "transforms": "Compose(\n    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)\n    RandomHorizontalFlip(p=0.5)\n    ColorJitter(brightness=(0.94, 1.06), contrast=(0.94, 1.06), saturation=None, hue=None)\n    ToTensor()\n    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])\n)",
+      "optimizer": "AdamW",
+      "loss": "weighted_cross_entropy",
+      "patience": 3,
+      "weight_decay": 0.0001,
+      "image_size": [
+        224,
+        224
+      ],
+      "commit": "08dbc100d4772439a54b8236a247f3f3c92b57d5",
+      "dirty": true,
+      "branch": "feature/training-mlops",
+      "scratch_trainable": 23891,
+      "scratch_lr": 0.001,
+      "scratch_epochs": 15,
+      "best_val_macro_f1": 0.9715306260700342,
+      "best_val_accuracy": 0.9690402476780186,
+      "best_epoch": 4,
+      "duration_s": 68.42110150004737,
+      "peak_allocated_mib": 178.64697265625,
+      "run_id": "e46eab2d04804639a409f19a5e9fe1a1",
+      "best_stage": "scratch",
+      "epochs": 7,
+      "config_sha256": "5760e28ad16431356880f43d0821f60b303a100d1f20c7079cd4335ab79dff63",
+      "checkpoint": "outputs/checkpoints/e46eab2d04804639a409f19a5e9fe1a1.pt",
+      "checkpoint_sha256": "0cb8deef8a807078dfd6a40ac5179e19b7135adcd120936d05dc7e7fb1488885",
+      "checkpoint_bytes": 105073
+    },
+    {
+      "profile": "mobilenetv2",
+      "architecture": "mobilenet_v2",
+      "seed": 42,
+      "kind": "primary",
+      "batch": 16,
+      "weights": "MobileNet_V2_Weights.IMAGENET1K_V2",
+      "class_weights": [
+        0.7171428203582764,
+        0.7171428203582764,
+        4.735848903656006
+      ],
+      "pretrained_sha256": "7ebf99e03e254b273379b23edca7ec0da9f48273b23a332b93c1c99d49e86e8f",
+      "mapping": {
+        "Potato___Early_blight": 0,
+        "Potato___Late_blight": 1,
+        "Potato___healthy": 2
+      },
+      "dataset": "https://www.kaggle.com/datasets/emmarex/plantdisease",
+      "version": "31503970274c82dd26ddb1decb8cf3e7d49bc0420b4281b23abc0201bffce097",
+      "manifest_sha256": "f8a23716a3d0128ad1f7a7769a3217e50abb953b290732c3ac9baa574bdf85c9",
+      "split_seed": 42,
+      "protocol": "stratified_group",
+      "shared_groups": 0,
+      "device": "cuda",
+      "amp": true,
+      "target_layer": "features.18.0",
+      "parameters": 2227715,
+      "transforms": "Compose(\n    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)\n    RandomHorizontalFlip(p=0.5)\n    ColorJitter(brightness=(0.94, 1.06), contrast=(0.94, 1.06), saturation=None, hue=None)\n    ToTensor()\n    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])\n)",
+      "optimizer": "AdamW",
+      "loss": "weighted_cross_entropy",
+      "patience": 3,
+      "weight_decay": 0.0001,
+      "image_size": [
+        224,
+        224
+      ],
+      "commit": "08dbc100d4772439a54b8236a247f3f3c92b57d5",
+      "dirty": true,
+      "branch": "feature/training-mlops",
+      "frozen_trainable": 3843,
+      "frozen_lr": 0.001,
+      "frozen_epochs": 5,
+      "fine_tune_trainable": 889923,
+      "fine_tune_lr": 0.0001,
+      "fine_tune_epochs": 10,
+      "best_val_macro_f1": 0.9977777530861455,
+      "best_val_accuracy": 0.9969040247678018,
+      "best_epoch": 10,
+      "duration_s": 113.40300879999995,
+      "peak_allocated_mib": 125.15771484375,
+      "run_id": "845366e3b0b9444c81d77c74166eb848",
+      "best_stage": "fine_tune",
+      "epochs": 13,
+      "config_sha256": "76ee8be26da71107f6b3f9679093c6f4a8b0fe397b597357cfcd78d492547dce",
+      "checkpoint": "outputs/checkpoints/845366e3b0b9444c81d77c74166eb848.pt",
+      "checkpoint_sha256": "22653afa9dd0d46b6679bdc1c510f494d8acb8b06c40d38113506f58d50630af",
+      "checkpoint_bytes": 9163979
+    },
+    {
+      "profile": "mobilenetv2",
+      "architecture": "mobilenet_v2",
+      "seed": 123,
+      "kind": "primary",
+      "batch": 16,
+      "weights": "MobileNet_V2_Weights.IMAGENET1K_V2",
+      "class_weights": [
+        0.7171428203582764,
+        0.7171428203582764,
+        4.735848903656006
+      ],
+      "pretrained_sha256": "7ebf99e03e254b273379b23edca7ec0da9f48273b23a332b93c1c99d49e86e8f",
+      "mapping": {
+        "Potato___Early_blight": 0,
+        "Potato___Late_blight": 1,
+        "Potato___healthy": 2
+      },
+      "dataset": "https://www.kaggle.com/datasets/emmarex/plantdisease",
+      "version": "31503970274c82dd26ddb1decb8cf3e7d49bc0420b4281b23abc0201bffce097",
+      "manifest_sha256": "f8a23716a3d0128ad1f7a7769a3217e50abb953b290732c3ac9baa574bdf85c9",
+      "split_seed": 42,
+      "protocol": "stratified_group",
+      "shared_groups": 0,
+      "device": "cuda",
+      "amp": true,
+      "target_layer": "features.18.0",
+      "parameters": 2227715,
+      "transforms": "Compose(\n    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)\n    RandomHorizontalFlip(p=0.5)\n    ColorJitter(brightness=(0.94, 1.06), contrast=(0.94, 1.06), saturation=None, hue=None)\n    ToTensor()\n    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])\n)",
+      "optimizer": "AdamW",
+      "loss": "weighted_cross_entropy",
+      "patience": 3,
+      "weight_decay": 0.0001,
+      "image_size": [
+        224,
+        224
+      ],
+      "commit": "08dbc100d4772439a54b8236a247f3f3c92b57d5",
+      "dirty": true,
+      "branch": "feature/training-mlops",
+      "frozen_trainable": 3843,
+      "frozen_lr": 0.001,
+      "frozen_epochs": 5,
+      "fine_tune_trainable": 889923,
+      "fine_tune_lr": 0.0001,
+      "fine_tune_epochs": 10,
+      "best_val_macro_f1": 1.0,
+      "best_val_accuracy": 1.0,
+      "best_epoch": 10,
+      "duration_s": 70.05458279995946,
+      "peak_allocated_mib": 125.15771484375,
+      "run_id": "97566557a1374ec2bbc3ab74b9f50f1a",
+      "best_stage": "fine_tune",
+      "epochs": 13,
+      "config_sha256": "76ee8be26da71107f6b3f9679093c6f4a8b0fe397b597357cfcd78d492547dce",
+      "checkpoint": "outputs/checkpoints/97566557a1374ec2bbc3ab74b9f50f1a.pt",
+      "checkpoint_sha256": "2da34a9b1d0f2e2806743cd041b0211ce79d6112a0d04e6962feb77c101d602d",
+      "checkpoint_bytes": 9163979
+    },
+    {
+      "profile": "mobilenetv2",
+      "architecture": "mobilenet_v2",
+      "seed": 2026,
+      "kind": "primary",
+      "batch": 16,
+      "weights": "MobileNet_V2_Weights.IMAGENET1K_V2",
+      "class_weights": [
+        0.7171428203582764,
+        0.7171428203582764,
+        4.735848903656006
+      ],
+      "pretrained_sha256": "7ebf99e03e254b273379b23edca7ec0da9f48273b23a332b93c1c99d49e86e8f",
+      "mapping": {
+        "Potato___Early_blight": 0,
+        "Potato___Late_blight": 1,
+        "Potato___healthy": 2
+      },
+      "dataset": "https://www.kaggle.com/datasets/emmarex/plantdisease",
+      "version": "31503970274c82dd26ddb1decb8cf3e7d49bc0420b4281b23abc0201bffce097",
+      "manifest_sha256": "f8a23716a3d0128ad1f7a7769a3217e50abb953b290732c3ac9baa574bdf85c9",
+      "split_seed": 42,
+      "protocol": "stratified_group",
+      "shared_groups": 0,
+      "device": "cuda",
+      "amp": true,
+      "target_layer": "features.18.0",
+      "parameters": 2227715,
+      "transforms": "Compose(\n    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)\n    RandomHorizontalFlip(p=0.5)\n    ColorJitter(brightness=(0.94, 1.06), contrast=(0.94, 1.06), saturation=None, hue=None)\n    ToTensor()\n    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])\n)",
+      "optimizer": "AdamW",
+      "loss": "weighted_cross_entropy",
+      "patience": 3,
+      "weight_decay": 0.0001,
+      "image_size": [
+        224,
+        224
+      ],
+      "commit": "08dbc100d4772439a54b8236a247f3f3c92b57d5",
+      "dirty": true,
+      "branch": "feature/training-mlops",
+      "frozen_trainable": 3843,
+      "frozen_lr": 0.001,
+      "frozen_epochs": 5,
+      "fine_tune_trainable": 889923,
+      "fine_tune_lr": 0.0001,
+      "fine_tune_epochs": 10,
+      "best_val_macro_f1": 1.0,
+      "best_val_accuracy": 1.0,
+      "best_epoch": 9,
+      "duration_s": 64.39095699996687,
+      "peak_allocated_mib": 125.15771484375,
+      "run_id": "e407b1f39dc64fa797fdd0724b004efa",
+      "best_stage": "fine_tune",
+      "epochs": 12,
+      "config_sha256": "76ee8be26da71107f6b3f9679093c6f4a8b0fe397b597357cfcd78d492547dce",
+      "checkpoint": "outputs/checkpoints/e407b1f39dc64fa797fdd0724b004efa.pt",
+      "checkpoint_sha256": "04df7cd578ab0cb5386a402810cc24602809665cc7a5d9c7b4e7c1b44167d08c",
+      "checkpoint_bytes": 9163979
+    },
+    {
+      "profile": "efficientnetv2",
+      "architecture": "tf_efficientnetv2_b0",
+      "seed": 42,
+      "kind": "primary",
+      "batch": 16,
+      "weights": "tf_efficientnetv2_b0.in1k",
+      "class_weights": [
+        0.7171428203582764,
+        0.7171428203582764,
+        4.735848903656006
+      ],
+      "pretrained_sha256": "c7cc451f8f3450d815ed5dda9a0f78cb82b97a363e40b23ff9ed4955a6f27e54",
+      "mapping": {
+        "Potato___Early_blight": 0,
+        "Potato___Late_blight": 1,
+        "Potato___healthy": 2
+      },
+      "dataset": "https://www.kaggle.com/datasets/emmarex/plantdisease",
+      "version": "31503970274c82dd26ddb1decb8cf3e7d49bc0420b4281b23abc0201bffce097",
+      "manifest_sha256": "f8a23716a3d0128ad1f7a7769a3217e50abb953b290732c3ac9baa574bdf85c9",
+      "split_seed": 42,
+      "protocol": "stratified_group",
+      "shared_groups": 0,
+      "device": "cuda",
+      "amp": true,
+      "target_layer": "conv_head",
+      "parameters": 5862547,
+      "transforms": "Compose(\n    Resize(size=[224, 224], interpolation=bicubic, max_size=None, antialias=True)\n    RandomHorizontalFlip(p=0.5)\n    ColorJitter(brightness=(0.94, 1.06), contrast=(0.94, 1.06), saturation=None, hue=None)\n    ToTensor()\n    Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))\n)",
+      "optimizer": "AdamW",
+      "loss": "weighted_cross_entropy",
+      "patience": 3,
+      "weight_decay": 0.0001,
+      "image_size": [
+        224,
+        224
+      ],
+      "commit": "08dbc100d4772439a54b8236a247f3f3c92b57d5",
+      "dirty": true,
+      "branch": "feature/training-mlops",
+      "frozen_trainable": 3843,
+      "frozen_lr": 0.001,
+      "frozen_epochs": 5,
+      "fine_tune_trainable": 4490543,
+      "fine_tune_lr": 0.0001,
+      "fine_tune_epochs": 10,
+      "best_val_macro_f1": 1.0,
+      "best_val_accuracy": 1.0,
+      "best_epoch": 7,
+      "duration_s": 86.70304190000752,
+      "peak_allocated_mib": 212.6552734375,
+      "run_id": "66408a1fd1544946a21867f95bb9ed46",
+      "best_stage": "fine_tune",
+      "epochs": 10,
+      "config_sha256": "8a1ffa41ce6007f6e78086f86ed6bb8148fd75a1be5d4b5955249e23ec22767a",
+      "checkpoint": "outputs/checkpoints/66408a1fd1544946a21867f95bb9ed46.pt",
+      "checkpoint_sha256": "184e558f13745805dc46b7666182c39a6a31505db8b34dd2e3d6268b1e8c1f78",
+      "checkpoint_bytes": 23852369
+    },
+    {
+      "profile": "efficientnetv2",
+      "architecture": "tf_efficientnetv2_b0",
+      "seed": 123,
+      "kind": "primary",
+      "batch": 16,
+      "weights": "tf_efficientnetv2_b0.in1k",
+      "class_weights": [
+        0.7171428203582764,
+        0.7171428203582764,
+        4.735848903656006
+      ],
+      "pretrained_sha256": "c7cc451f8f3450d815ed5dda9a0f78cb82b97a363e40b23ff9ed4955a6f27e54",
+      "mapping": {
+        "Potato___Early_blight": 0,
+        "Potato___Late_blight": 1,
+        "Potato___healthy": 2
+      },
+      "dataset": "https://www.kaggle.com/datasets/emmarex/plantdisease",
+      "version": "31503970274c82dd26ddb1decb8cf3e7d49bc0420b4281b23abc0201bffce097",
+      "manifest_sha256": "f8a23716a3d0128ad1f7a7769a3217e50abb953b290732c3ac9baa574bdf85c9",
+      "split_seed": 42,
+      "protocol": "stratified_group",
+      "shared_groups": 0,
+      "device": "cuda",
+      "amp": true,
+      "target_layer": "conv_head",
+      "parameters": 5862547,
+      "transforms": "Compose(\n    Resize(size=[224, 224], interpolation=bicubic, max_size=None, antialias=True)\n    RandomHorizontalFlip(p=0.5)\n    ColorJitter(brightness=(0.94, 1.06), contrast=(0.94, 1.06), saturation=None, hue=None)\n    ToTensor()\n    Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))\n)",
+      "optimizer": "AdamW",
+      "loss": "weighted_cross_entropy",
+      "patience": 3,
+      "weight_decay": 0.0001,
+      "image_size": [
+        224,
+        224
+      ],
+      "commit": "08dbc100d4772439a54b8236a247f3f3c92b57d5",
+      "dirty": true,
+      "branch": "feature/training-mlops",
+      "frozen_trainable": 3843,
+      "frozen_lr": 0.001,
+      "frozen_epochs": 5,
+      "fine_tune_trainable": 4490543,
+      "fine_tune_lr": 0.0001,
+      "fine_tune_epochs": 10,
+      "best_val_macro_f1": 1.0,
+      "best_val_accuracy": 1.0,
+      "best_epoch": 9,
+      "duration_s": 97.97105969995027,
+      "peak_allocated_mib": 212.6552734375,
+      "run_id": "911b755dc2a3428db9f36d309b88c11d",
+      "best_stage": "fine_tune",
+      "epochs": 12,
+      "config_sha256": "8a1ffa41ce6007f6e78086f86ed6bb8148fd75a1be5d4b5955249e23ec22767a",
+      "checkpoint": "outputs/checkpoints/911b755dc2a3428db9f36d309b88c11d.pt",
+      "checkpoint_sha256": "d0508fc229c2a61c208be8a171b36951c6b02e190cb4dd6b1984feabe6b98d3d",
+      "checkpoint_bytes": 23852369
+    },
+    {
+      "profile": "efficientnetv2",
+      "architecture": "tf_efficientnetv2_b0",
+      "seed": 2026,
+      "kind": "primary",
+      "batch": 16,
+      "weights": "tf_efficientnetv2_b0.in1k",
+      "class_weights": [
+        0.7171428203582764,
+        0.7171428203582764,
+        4.735848903656006
+      ],
+      "pretrained_sha256": "c7cc451f8f3450d815ed5dda9a0f78cb82b97a363e40b23ff9ed4955a6f27e54",
+      "mapping": {
+        "Potato___Early_blight": 0,
+        "Potato___Late_blight": 1,
+        "Potato___healthy": 2
+      },
+      "dataset": "https://www.kaggle.com/datasets/emmarex/plantdisease",
+      "version": "31503970274c82dd26ddb1decb8cf3e7d49bc0420b4281b23abc0201bffce097",
+      "manifest_sha256": "f8a23716a3d0128ad1f7a7769a3217e50abb953b290732c3ac9baa574bdf85c9",
+      "split_seed": 42,
+      "protocol": "stratified_group",
+      "shared_groups": 0,
+      "device": "cuda",
+      "amp": true,
+      "target_layer": "conv_head",
+      "parameters": 5862547,
+      "transforms": "Compose(\n    Resize(size=[224, 224], interpolation=bicubic, max_size=None, antialias=True)\n    RandomHorizontalFlip(p=0.5)\n    ColorJitter(brightness=(0.94, 1.06), contrast=(0.94, 1.06), saturation=None, hue=None)\n    ToTensor()\n    Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))\n)",
+      "optimizer": "AdamW",
+      "loss": "weighted_cross_entropy",
+      "patience": 3,
+      "weight_decay": 0.0001,
+      "image_size": [
+        224,
+        224
+      ],
+      "commit": "08dbc100d4772439a54b8236a247f3f3c92b57d5",
+      "dirty": true,
+      "branch": "feature/training-mlops",
+      "frozen_trainable": 3843,
+      "frozen_lr": 0.001,
+      "frozen_epochs": 5,
+      "fine_tune_trainable": 4490543,
+      "fine_tune_lr": 0.0001,
+      "fine_tune_epochs": 10,
+      "best_val_macro_f1": 1.0,
+      "best_val_accuracy": 1.0,
+      "best_epoch": 10,
+      "duration_s": 109.54032109997934,
+      "peak_allocated_mib": 212.6552734375,
+      "run_id": "800f941015214454abaa2cff1913e1ac",
+      "best_stage": "fine_tune",
+      "epochs": 13,
+      "config_sha256": "8a1ffa41ce6007f6e78086f86ed6bb8148fd75a1be5d4b5955249e23ec22767a",
+      "checkpoint": "outputs/checkpoints/800f941015214454abaa2cff1913e1ac.pt",
+      "checkpoint_sha256": "da19c336d1857ff36210ba05011bbf9791c47ce1d2aca6475af122c91e1448dc",
+      "checkpoint_bytes": 23852369
+    }
+  ],
+  "ranking": [
+    {
+      "profile": "efficientnetv2",
+      "val_f1_mean": 1.0,
+      "val_f1_sd": 0.0,
+      "val_accuracy_mean": 1.0,
+      "val_accuracy_sd": 0.0,
+      "training_seconds": 294.21442269993713,
+      "parameters": 5862547,
+      "checkpoint_bytes": 23852369.0,
+      "representative": "66408a1fd1544946a21867f95bb9ed46",
+      "seed": 42,
+      "representative_val_f1": 1.0
+    },
+    {
+      "profile": "mobilenetv2",
+      "val_f1_mean": 0.9992592510287152,
+      "val_f1_sd": 0.0012830148539196965,
+      "val_accuracy_mean": 0.9989680082559339,
+      "val_accuracy_sd": 0.0017874621337140404,
+      "training_seconds": 247.8485485999263,
+      "parameters": 2227715,
+      "checkpoint_bytes": 9163979.0,
+      "representative": "97566557a1374ec2bbc3ab74b9f50f1a",
+      "seed": 123,
+      "representative_val_f1": 1.0
+    },
+    {
+      "profile": "baseline",
+      "val_f1_mean": 0.9734114562624568,
+      "val_f1_sd": 0.0017472384306713156,
+      "val_accuracy_mean": 0.9742002063983488,
+      "val_accuracy_sd": 0.0064447863760561195,
+      "training_seconds": 326.471866100037,
+      "parameters": 23891,
+      "checkpoint_bytes": 105073.0,
+      "representative": "6c1aaba73f8a4f32b3965a7b3b70c75f",
+      "seed": 42,
+      "representative_val_f1": 0.9749840900503153
+    }
+  ],
+  "champion": "66408a1fd1544946a21867f95bb9ed46",
+  "challenger": "97566557a1374ec2bbc3ab74b9f50f1a",
+  "source_hashes": {
+    "src/data/loaders.py": "b1004d4d9ec6f633eed825678c841c503e6f9a00fb2022cb23c06cced4735a59",
+    "src/models/__init__.py": "91af7123a1fe7364a78349991c8685eb3a61e86a697beff14d61fe60e1ec5848",
+    "src/evaluation/selection.py": "d46b65e8a15797867c737fdf566acdad24bf739ab40f0bf3945a044a05626d42",
+    "src/evaluation/final.py": "09449a808c3f8ccb03da9d788ce7d05cd194e99f7ad540b2467bbb39d7215f15"
+  }
+}

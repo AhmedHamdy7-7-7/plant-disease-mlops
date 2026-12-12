@@ -1,0 +1,32 @@
+[
+  {
+    "name": "PotatoDiseaseClassifier",
+    "version": "1",
+    "alias": "champion",
+    "source": "models:/m-8af13e5dcab64ef38e9ae2f40a65e660",
+    "registry_run_id": "55335b6c84dd4637841f82dcf1440247",
+    "primary_run_id": "66408a1fd1544946a21867f95bb9ed46",
+    "profile": "efficientnetv2",
+    "architecture": "tf_efficientnetv2_b0",
+    "seed": 42,
+    "validation_macro_f1": 1.0,
+    "matches": 8,
+    "max_logit_error": 0.0,
+    "cpu_pyfunc_error": 0.0
+  },
+  {
+    "name": "PotatoDiseaseClassifier",
+    "version": "2",
+    "alias": "challenger",
+    "source": "models:/m-c6b52ff921fb442aa4be1d8040668ac5",
+    "registry_run_id": "cb36527b934c486e8c639512bee90d72",
+    "primary_run_id": "97566557a1374ec2bbc3ab74b9f50f1a",
+    "profile": "mobilenetv2",
+    "architecture": "mobilenet_v2",
+    "seed": 123,
+    "validation_macro_f1": 1.0,
+    "matches": 8,
+    "max_logit_error": 0.0,
+    "cpu_pyfunc_error": 0.0
+  }
+]

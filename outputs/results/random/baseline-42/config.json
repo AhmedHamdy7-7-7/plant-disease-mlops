@@ -1,0 +1,65 @@
+{
+  "data": {
+    "classes": [
+      "Potato___Early_blight",
+      "Potato___Late_blight",
+      "Potato___healthy"
+    ],
+    "num_classes": 3,
+    "image_size": [
+      224,
+      224
+    ]
+  },
+  "split": {
+    "protocol": "stratified_group",
+    "seed": 42,
+    "fractions": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    }
+  },
+  "runtime": {
+    "device": "auto",
+    "batch_size": 16,
+    "fallback_batch_size": 8,
+    "minimum_batch_size": 4,
+    "num_workers": 0,
+    "amp": "auto"
+  },
+  "training": {
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "optimizer": "AdamW",
+    "loss": "weighted_cross_entropy",
+    "weight_decay": 0.0001,
+    "patience": 3,
+    "selection_metric": "validation_macro_f1",
+    "frozen": {
+      "lr": 0.001,
+      "epochs": 5
+    },
+    "fine_tune": {
+      "lr": 0.0001,
+      "epochs": 10
+    }
+  },
+  "mlflow": {
+    "tracking_uri": "http://127.0.0.1:5000",
+    "experiment": "potato-leaf",
+    "registered_model": "PotatoDiseaseClassifier"
+  },
+  "model": {
+    "architecture": "lightweight_cnn",
+    "weights": null,
+    "schedule": "scratch",
+    "scratch": {
+      "lr": 0.001,
+      "epochs": 15
+    }
+  }
+}
