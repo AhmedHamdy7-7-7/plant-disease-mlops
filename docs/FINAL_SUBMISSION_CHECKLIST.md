@@ -6,6 +6,14 @@ Ahmed Hamdy — 202302093 · Yasin Abdallah — 202302084 · New Giza University
 
 Checks marked complete were verified at main `f95d56d`. Repeat the integration checks after later changes. Unchecked items require direct evidence. See [audit](PRE_SUBMISSION_AUDIT.md), [discussion](DISCUSSION_GUIDE.md) and [recovery](BACKUP_RECOVERY.md).
 
+## Integrated submission status
+
+Merge `cafc649` preserves the approved `50fc6c8` history. Ahmed verified the integrated notebook, 89 tests, 292 baseline fingerprints, both registry aliases and the live application. Retrospective MLflow run `ca6a0c7c066149e0a939019e1e0c5e7f` in `potato-xai` records the local analysis and randomization evidence. [Run table](../outputs/submission_evidence/runs.csv) omits the workstation username column and reduces source names to filenames. The six additional protected-scope paths are notebook 07, three XAI figures and two XAI CSVs.
+
+The manuscript reports global Grad-CAM and transformation stability. Their executable code and numerical exports were unavailable at integration, so neither result was independently verified or logged. No independent field evaluation was completed.
+
+The corrected PDF, instructor access check, Moodle upload and receipt are pending. Use the Desktop submission folder. The earlier coordination notes and integration commands below are historical. Do not repeat the merge or retrospective import.
+
 ## Immediate coordination
 
 - [ ] Ahmed confirm that the **private** [GitHub repository](https://github.com/AhmedHamdy7-7-7/plant-disease-mlops) opens for the instructor using the instructor’s own account. A working owner link or pending invitation is insufficient.
@@ -73,9 +81,9 @@ $env:OMP_NUM_THREADS='2'
 
 The preparation documents belong in the repository. Private demonstration files and local recovery tools stay on the project machine.
 
-## Integration runbook for Yasin’s branch
+## Historical integration runbook for Yasin’s branch
 
-**Future steps only.** Use PowerShell from the full project checkout. Stop at any failed check. These instructions grant no merge, experiment or publication approval. Do not schedule another training, test-evaluation or registration run. Keep the same PowerShell session so the reviewed SHA stays pinned.
+**Archived procedure.** Use PowerShell from the full project checkout. Stop at any failed check. These instructions grant no merge, experiment or publication approval. Do not schedule another training, test-evaluation or registration run. Keep the same PowerShell session so the reviewed SHA stays pinned.
 
 ### 1. Inspect without merging
 

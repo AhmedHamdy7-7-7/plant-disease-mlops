@@ -22,7 +22,17 @@ We compare a lightweight CNN, MobileNetV2 and EfficientNetV2-B0 on the same pota
 
 These are [means and sample SDs](outputs/results/seed_summary.csv) across seeds 42, 123 and 2026 on the same split. [Selection](outputs/results/selection.json) used mean best validation macro-F1, with the highest-scoring seed and lowest seed on ties within each architecture. The selected EfficientNet seed 42 had [99.18% individual test macro-F1](outputs/results/test_per_seed.csv) and 322/323 correct. One late-blight leaf was classified healthy. MobileNet seed 123 is the challenger.
 
-The [conventional comparison](outputs/results/random_minus_grouped.csv) repartitioned development images only. The random protocol shared 18 groups without consistent score inflation. [Supplementary validation](docs/SUPPLEMENTARY_RESULTS.md) found pretraining and partial fine-tuning gains under the tested budgets. Severe blur reduced champion macro-F1 to 75.06% versus 96.05% for MobileNet. Training seeds cannot quantify variation across farms. Controlled backgrounds, unknown specimen identities and only 23 healthy test images limit interpretation. Scientific XAI, qualitative error interpretation and external findings await Yasin’s reviewed deliverables.
+The [conventional comparison](outputs/results/random_minus_grouped.csv) repartitioned development images only. The random protocol shared 18 groups without consistent score inflation. [Supplementary validation](docs/SUPPLEMENTARY_RESULTS.md) found pretraining and partial fine-tuning gains under the tested budgets. Severe blur reduced champion macro-F1 to 75.06% versus 96.05% for MobileNet. Training seeds cannot quantify variation across farms. Controlled backgrounds, unknown specimen identities and only 23 healthy test images limit interpretation.
+
+## Explainability evidence
+
+Yasin Abdallah's [executed notebook](notebooks/07_explainable_ai.ipynb) explains nine correct predictions and the [one late-blight error](outputs/figures/xai/champion_error_gradcam.png) using EfficientNetV2-B0's 7 x 7 `conv_head` output. Three correct examples per class were selected by filename order. These are high-confidence illustrations. Attribution near the background may suggest a shortcut but cannot establish causality or lesion localization.
+
+On the error image, resetting only the copied convolutional head with seed 42 gave [Spearman correlation -0.4608](outputs/metrics/xai/randomization_sanity_check.csv) for the fixed healthy target. This is a single-image sensitivity check. Retrospective MLflow run `ca6a0c7c066149e0a939019e1e0c5e7f` in `potato-xai` records the local analysis and randomization evidence. See the [run table](outputs/submission_evidence/runs.csv), [metrics](outputs/submission_evidence/xai-run.png) and [artifact view](outputs/submission_evidence/xai-artifacts.png).
+
+The manuscript reports global Grad-CAM and transformation stability. Their executable code and numerical exports were unavailable at integration, so neither result was independently verified or logged. No independent field evaluation was completed.
+
+To repeat the notebook, start from the repository root with the private handover extracted to `yasin_handover/` and the original images under `data/raw/`. Use a scratch copy because the notebook writes figures and CSVs under `outputs/`.
 
 [Evidence audit](docs/PRE_SUBMISSION_AUDIT.md) · [Final integration and submission](docs/FINAL_SUBMISSION_CHECKLIST.md) · [Discussion](docs/DISCUSSION_GUIDE.md) · [Private recovery procedure](docs/BACKUP_RECOVERY.md)
 
@@ -145,7 +155,7 @@ if (Get-NetTCPConnection -LocalPort 5000 -State Listen -ErrorAction SilentlyCont
 }
 ```
 
-For analysis, use the stored output tables and executed notebooks. For Yasin, follow [the integration guide](docs/YASIN_INTEGRATION.md) and use the ZIP supplied separately. The Git repository excludes raw images, weights and the local tracking database.
+For analysis, use the stored output tables and executed notebooks. See the [handover guide](docs/YASIN_INTEGRATION.md) for the separately supplied ZIP. The Git repository excludes raw images, weights and the local tracking database.
 
 **Independent reproduction only.** Use a separate clean checkout of the audited implementation revision `f95d56d`, with the v1 manifests restored as above, a separate empty tracking backend and fresh output paths for generated results. Do not delete the existing archive of evidence. Use the same Python environment, GPU and tracking settings, and start the isolated server before training with `.\scripts\tracking.ps1 start` only on a separate reproduction machine. The archived run sequence below writes evidence. Never run it on the submission checkout. Run in order. No changes to the protocol are permitted after selection.
 
