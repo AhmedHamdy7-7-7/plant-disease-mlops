@@ -10,6 +10,7 @@ runtime:
   device: auto
   batch_size: 16
   fallback_batch_size: 8
+  minimum_batch_size: 4
   num_workers: 0
   amp: auto
 training:
@@ -24,4 +25,4 @@ training:
 mlflow:
   tracking_uri: http://127.0.0.1:5000
   experiment: potato-leaf
-  registered_model: potato-classifier
+  registered_model: PotatoDiseaseClassifier

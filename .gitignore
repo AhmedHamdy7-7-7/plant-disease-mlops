@@ -20,6 +20,8 @@ dist/
 .vscode/
 .idea/
 tmp/
+yasin_handover/
+outputs/final_cache/
 outputs/figures/review_*.png
 *.log
 *.tmp
