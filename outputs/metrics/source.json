@@ -1,0 +1,10 @@
+{
+  "archive_sha256": "31503970274c82dd26ddb1decb8cf3e7d49bc0420b4281b23abc0201bffce097",
+  "trees": {
+    "PlantVillage": 2152,
+    "plantvillage/PlantVillage": 2152
+  },
+  "selected_tree": "PlantVillage",
+  "source": "https://www.kaggle.com/datasets/emmarex/plantdisease",
+  "sidecar_files": []
+}

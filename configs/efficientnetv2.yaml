@@ -1,0 +1,4 @@
+model:
+  architecture: tf_efficientnetv2_b0
+  weights: tf_efficientnetv2_b0.in1k
+  schedule: transfer

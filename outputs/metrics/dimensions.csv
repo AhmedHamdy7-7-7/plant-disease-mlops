@@ -1,0 +1,4 @@
+label,width,height,mode,channels,format,count
+Potato___Early_blight,256,256,RGB,3,JPEG,1000
+Potato___Late_blight,256,256,RGB,3,JPEG,1000
+Potato___healthy,256,256,RGB,3,JPEG,152

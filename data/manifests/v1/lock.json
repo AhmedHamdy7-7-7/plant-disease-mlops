@@ -1,0 +1,18 @@
+{
+  "settings": {
+    "protocol": "stratified_group",
+    "seed": 42,
+    "fractions": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "inventory_sha256": "58771cd33654c8da6ef41ef86502ab714a071f5a085bb3e4afc3082e9c2747f7",
+    "review_sha256": "e918dbe84345bba30ea99dc3bb055ae277417d3de2aa13334262dc91b5717ebe"
+  },
+  "sha256": {
+    "train": "2a8942c5f1b8d6d30459ea15b67a489c68f1ddc137b0917f0a21a926cf1d5368",
+    "validation": "c6cf0445b70a17f70107fcf80131074ecd0e8196a691a2cc62368e69e1d07794",
+    "test": "e613e9d2ad4cc81675d9916545f9f8fdba5de3aeab78d73e9b6fe2a570b87948"
+  }
+}

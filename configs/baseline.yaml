@@ -1,0 +1,5 @@
+model:
+  architecture: lightweight_cnn
+  weights: null
+  schedule: scratch
+  scratch: {lr: 0.001, epochs: 15}
