@@ -25,6 +25,8 @@ if (-not (Test-Path data/raw/plantdisease.zip)) {
 
 The archive command compares SHA-256 against outputs/metrics/source.json and restores just the verified tree. If the source has changed, obtain Ahmed's exact archive privately where permitted. Never regenerate the split. The verification command checks package hashes and CPU predictions on the first two paths in lexical order per true class from the completed evaluation. Verification uses stored IDs and a numerical tolerance. Do not use these cases to tune the model.
 
+The verifier requires identical predicted labels and a maximum absolute probability difference of 0.0001 across devices. CUDA convolutions allowed TF32 during evaluation. This affects numerical agreement with CPU inference. The champion has one test error, a late-blight image classified as healthy. Use that real case and state that no other error categories are available for this checkpoint.
+
 ### Model and explanations
 
 ```python

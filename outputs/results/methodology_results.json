@@ -1,0 +1,401 @@
+{
+  "team": [
+    "Ahmed Hamdy 202302093",
+    "Yasin Abdallah 202302084"
+  ],
+  "scope": "PlantVillage potato only. Kaggle emmarex/plantdisease",
+  "counts": {
+    "Potato___Early_blight": 1000,
+    "Potato___Late_blight": 1000,
+    "Potato___healthy": 152
+  },
+  "split": [
+    1506,
+    323,
+    323
+  ],
+  "split_seed": 42,
+  "design": "Fixed group-aware v1. No verified physical leaf IDs. No field data.",
+  "training": "AdamW, weighted cross-entropy from training labels, CUDA AMP. See configs.",
+  "selection": "Rank by mean best validation macro-F1, fewer parameters then profile. Represent each profile by highest validation macro-F1, lowest seed on ties. Use argmax over logits in the fixed three-class order.",
+  "selection_sha256": "0dfe694b3a369afdf02895416596f8f3828e916e5b39cb482a556e757798e42a",
+  "configs": {
+    "baseline": {
+      "data": {
+        "classes": [
+          "Potato___Early_blight",
+          "Potato___Late_blight",
+          "Potato___healthy"
+        ],
+        "num_classes": 3,
+        "image_size": [
+          224,
+          224
+        ]
+      },
+      "split": {
+        "protocol": "stratified_group",
+        "seed": 42,
+        "fractions": {
+          "train": 0.7,
+          "validation": 0.15,
+          "test": 0.15
+        }
+      },
+      "runtime": {
+        "device": "auto",
+        "batch_size": 16,
+        "fallback_batch_size": 8,
+        "minimum_batch_size": 4,
+        "num_workers": 0,
+        "amp": "auto"
+      },
+      "training": {
+        "seeds": [
+          42,
+          123,
+          2026
+        ],
+        "optimizer": "AdamW",
+        "loss": "weighted_cross_entropy",
+        "weight_decay": 0.0001,
+        "patience": 3,
+        "selection_metric": "validation_macro_f1",
+        "frozen": {
+          "lr": 0.001,
+          "epochs": 5
+        },
+        "fine_tune": {
+          "lr": 0.0001,
+          "epochs": 10
+        }
+      },
+      "mlflow": {
+        "tracking_uri": "http://127.0.0.1:5000",
+        "experiment": "potato-leaf",
+        "registered_model": "PotatoDiseaseClassifier"
+      },
+      "model": {
+        "architecture": "lightweight_cnn",
+        "weights": null,
+        "schedule": "scratch",
+        "scratch": {
+          "lr": 0.001,
+          "epochs": 15
+        }
+      }
+    },
+    "mobilenetv2": {
+      "data": {
+        "classes": [
+          "Potato___Early_blight",
+          "Potato___Late_blight",
+          "Potato___healthy"
+        ],
+        "num_classes": 3,
+        "image_size": [
+          224,
+          224
+        ]
+      },
+      "split": {
+        "protocol": "stratified_group",
+        "seed": 42,
+        "fractions": {
+          "train": 0.7,
+          "validation": 0.15,
+          "test": 0.15
+        }
+      },
+      "runtime": {
+        "device": "auto",
+        "batch_size": 16,
+        "fallback_batch_size": 8,
+        "minimum_batch_size": 4,
+        "num_workers": 0,
+        "amp": "auto"
+      },
+      "training": {
+        "seeds": [
+          42,
+          123,
+          2026
+        ],
+        "optimizer": "AdamW",
+        "loss": "weighted_cross_entropy",
+        "weight_decay": 0.0001,
+        "patience": 3,
+        "selection_metric": "validation_macro_f1",
+        "frozen": {
+          "lr": 0.001,
+          "epochs": 5
+        },
+        "fine_tune": {
+          "lr": 0.0001,
+          "epochs": 10
+        }
+      },
+      "mlflow": {
+        "tracking_uri": "http://127.0.0.1:5000",
+        "experiment": "potato-leaf",
+        "registered_model": "PotatoDiseaseClassifier"
+      },
+      "model": {
+        "architecture": "mobilenet_v2",
+        "weights": "MobileNet_V2_Weights.IMAGENET1K_V2",
+        "schedule": "transfer"
+      }
+    },
+    "efficientnetv2": {
+      "data": {
+        "classes": [
+          "Potato___Early_blight",
+          "Potato___Late_blight",
+          "Potato___healthy"
+        ],
+        "num_classes": 3,
+        "image_size": [
+          224,
+          224
+        ]
+      },
+      "split": {
+        "protocol": "stratified_group",
+        "seed": 42,
+        "fractions": {
+          "train": 0.7,
+          "validation": 0.15,
+          "test": 0.15
+        }
+      },
+      "runtime": {
+        "device": "auto",
+        "batch_size": 16,
+        "fallback_batch_size": 8,
+        "minimum_batch_size": 4,
+        "num_workers": 0,
+        "amp": "auto"
+      },
+      "training": {
+        "seeds": [
+          42,
+          123,
+          2026
+        ],
+        "optimizer": "AdamW",
+        "loss": "weighted_cross_entropy",
+        "weight_decay": 0.0001,
+        "patience": 3,
+        "selection_metric": "validation_macro_f1",
+        "frozen": {
+          "lr": 0.001,
+          "epochs": 5
+        },
+        "fine_tune": {
+          "lr": 0.0001,
+          "epochs": 10
+        }
+      },
+      "mlflow": {
+        "tracking_uri": "http://127.0.0.1:5000",
+        "experiment": "potato-leaf",
+        "registered_model": "PotatoDiseaseClassifier"
+      },
+      "model": {
+        "architecture": "tf_efficientnetv2_b0",
+        "weights": "tf_efficientnetv2_b0.in1k",
+        "schedule": "transfer"
+      }
+    }
+  },
+  "validation_ranking": [
+    {
+      "profile": "efficientnetv2",
+      "val_f1_mean": 1.0,
+      "val_f1_sd": 0.0,
+      "val_accuracy_mean": 1.0,
+      "val_accuracy_sd": 0.0,
+      "training_seconds": 294.21442269993713,
+      "parameters": 5862547,
+      "checkpoint_bytes": 23852369.0,
+      "representative": "66408a1fd1544946a21867f95bb9ed46",
+      "seed": 42,
+      "representative_val_f1": 1.0
+    },
+    {
+      "profile": "mobilenetv2",
+      "val_f1_mean": 0.9992592510287152,
+      "val_f1_sd": 0.0012830148539196965,
+      "val_accuracy_mean": 0.9989680082559339,
+      "val_accuracy_sd": 0.0017874621337140404,
+      "training_seconds": 247.8485485999263,
+      "parameters": 2227715,
+      "checkpoint_bytes": 9163979.0,
+      "representative": "97566557a1374ec2bbc3ab74b9f50f1a",
+      "seed": 123,
+      "representative_val_f1": 1.0
+    },
+    {
+      "profile": "baseline",
+      "val_f1_mean": 0.9734114562624568,
+      "val_f1_sd": 0.0017472384306713156,
+      "val_accuracy_mean": 0.9742002063983488,
+      "val_accuracy_sd": 0.0064447863760561195,
+      "training_seconds": 326.471866100037,
+      "parameters": 23891,
+      "checkpoint_bytes": 105073.0,
+      "representative": "6c1aaba73f8a4f32b3965a7b3b70c75f",
+      "seed": 42,
+      "representative_val_f1": 0.9749840900503153
+    }
+  ],
+  "results": [
+    {
+      "profile": "efficientnetv2",
+      "val_f1_mean": 1.0,
+      "val_f1_sd": 0.0,
+      "val_accuracy_mean": 1.0,
+      "val_accuracy_sd": 0.0,
+      "training_seconds": 294.2144226999372,
+      "parameters": 5862547,
+      "checkpoint_bytes": 23852369.0,
+      "representative": "66408a1fd1544946a21867f95bb9ed46",
+      "seed": 42,
+      "representative_val_f1": 1.0,
+      "accuracy_mean": 0.9969040247678018,
+      "accuracy_std": 0.0,
+      "balanced_accuracy_mean": 0.9977777777777778,
+      "balanced_accuracy_std": 0.0,
+      "macro_precision_mean": 0.9900049055678196,
+      "macro_precision_std": 0.0067442498332489,
+      "macro_recall_mean": 0.9977777777777778,
+      "macro_recall_std": 0.0,
+      "macro_f1_mean": 0.993787900506486,
+      "macro_f1_std": 0.0034553136913401,
+      "weighted_f1_mean": 0.996922519094845,
+      "weighted_f1_std": 1.6046348411727697e-05,
+      "roc_auc_ovr_mean": 0.9999957182616144,
+      "roc_auc_ovr_std": 7.416188428893362e-06,
+      "healthy_precision_mean": 0.9722222222222224,
+      "healthy_precision_std": 0.0240562612162344,
+      "healthy_recall_mean": 1.0,
+      "healthy_recall_std": 0.0,
+      "healthy_f1_mean": 0.9858156028368792,
+      "healthy_f1_std": 0.0122840482806303,
+      "run_id": "66408a1fd1544946a21867f95bb9ed46",
+      "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "batch": 1,
+      "precision": "FP32",
+      "warmup": 20,
+      "repeats": 100,
+      "median_ms": 7.974450010806322,
+      "p95_ms": 9.413794966530984,
+      "checkpoint_mib": 22.74739170074463
+    },
+    {
+      "profile": "mobilenetv2",
+      "val_f1_mean": 0.9992592510287152,
+      "val_f1_sd": 0.0012830148539196,
+      "val_accuracy_mean": 0.998968008255934,
+      "val_accuracy_sd": 0.001787462133714,
+      "training_seconds": 247.8485485999263,
+      "parameters": 2227715,
+      "checkpoint_bytes": 9163979.0,
+      "representative": "97566557a1374ec2bbc3ab74b9f50f1a",
+      "seed": 123,
+      "representative_val_f1": 1.0,
+      "accuracy_mean": 0.9876160990712074,
+      "accuracy_std": 0.003095975232198,
+      "balanced_accuracy_mean": 0.9870209339774556,
+      "balanced_accuracy_std": 0.0074247504038162,
+      "macro_precision_mean": 0.9731194698669728,
+      "macro_precision_std": 0.0171547308034,
+      "macro_recall_mean": 0.9870209339774556,
+      "macro_recall_std": 0.0074247504038162,
+      "macro_f1_mean": 0.9794092434052946,
+      "macro_f1_std": 0.0068162357277116,
+      "weighted_f1_mean": 0.9877109160888732,
+      "weighted_f1_std": 0.0030378490668393,
+      "roc_auc_ovr_mean": 0.9998811352191598,
+      "roc_auc_ovr_std": 2.6302829897611955e-05,
+      "healthy_precision_mean": 0.9348717948717948,
+      "healthy_precision_std": 0.0591124359073069,
+      "healthy_recall_mean": 0.9855072463768116,
+      "healthy_recall_std": 0.0251021856169402,
+      "healthy_f1_mean": 0.9582955404383976,
+      "healthy_f1_std": 0.0195011612525953,
+      "run_id": "97566557a1374ec2bbc3ab74b9f50f1a",
+      "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "batch": 1,
+      "precision": "FP32",
+      "warmup": 20,
+      "repeats": 100,
+      "median_ms": 5.345150042558089,
+      "p95_ms": 6.199335042038001,
+      "checkpoint_mib": 8.73945140838623
+    },
+    {
+      "profile": "baseline",
+      "val_f1_mean": 0.9734114562624568,
+      "val_f1_sd": 0.0017472384306713,
+      "val_accuracy_mean": 0.9742002063983488,
+      "val_accuracy_sd": 0.0064447863760561,
+      "training_seconds": 326.471866100037,
+      "parameters": 23891,
+      "checkpoint_bytes": 105073.0,
+      "representative": "6c1aaba73f8a4f32b3965a7b3b70c75f",
+      "seed": 42,
+      "representative_val_f1": 0.9749840900503152,
+      "accuracy_mean": 0.9628482972136224,
+      "accuracy_std": 0.0188320821371461,
+      "balanced_accuracy_mean": 0.9651529790660226,
+      "balanced_accuracy_std": 0.0184925954524388,
+      "macro_precision_mean": 0.9483449278369918,
+      "macro_precision_std": 0.0019536066445451,
+      "macro_recall_mean": 0.9651529790660226,
+      "macro_recall_std": 0.0184925954524388,
+      "macro_f1_mean": 0.955706376084486,
+      "macro_f1_std": 0.0099235530329213,
+      "weighted_f1_mean": 0.9629351809926788,
+      "weighted_f1_std": 0.0191123894594278,
+      "roc_auc_ovr_mean": 0.997949698882094,
+      "roc_auc_ovr_std": 0.000621481817429,
+      "healthy_precision_mean": 0.9070457079152732,
+      "healthy_precision_std": 0.0429095990704844,
+      "healthy_recall_mean": 0.9710144927536232,
+      "healthy_recall_std": 0.0251021856169402,
+      "healthy_f1_mean": 0.9373213053337276,
+      "healthy_f1_std": 0.0199672916071953,
+      "run_id": "6c1aaba73f8a4f32b3965a7b3b70c75f",
+      "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "batch": 1,
+      "precision": "FP32",
+      "warmup": 20,
+      "repeats": 100,
+      "median_ms": 0.3875500115100294,
+      "p95_ms": 0.5864249629667028,
+      "checkpoint_mib": 0.1002054214477539
+    }
+  ],
+  "champion": "66408a1fd1544946a21867f95bb9ed46",
+  "challenger": "97566557a1374ec2bbc3ab74b9f50f1a",
+  "variability": "Sample SD over seeds 42, 123, 2026 on one split",
+  "paired_random_minus_grouped_validation": {
+    "baseline": {
+      "best_val_accuracy": 0.0020639834881320995,
+      "best_val_macro_f1": -0.010260967126113033,
+      "shared_groups": 18.0
+    },
+    "efficientnetv2": {
+      "best_val_accuracy": -0.0010319917440660333,
+      "best_val_macro_f1": -0.0007407489712848333,
+      "shared_groups": 18.0
+    },
+    "mobilenetv2": {
+      "best_val_accuracy": -0.0020639834881320666,
+      "best_val_macro_f1": -0.007466276812059067,
+      "shared_groups": 18.0
+    }
+  },
+  "limitations": "Different validation subjects and composition confound split contrasts. Only 23 healthy test images."
+}

@@ -43,10 +43,11 @@ def verify_package(folder: Path) -> dict:
         probabilities = model(inputs).softmax(1).numpy()
     all_predictions = pd.read_csv(folder / "results" / "test_predictions.csv")
     expected = all_predictions[all_predictions.run_id == meta["run_id"]].set_index("sample_id").loc[selected.sha256]
-    assert np.array_equal(expected.path, selected.path)
+    np.testing.assert_array_equal(expected.path, selected.path)
     np.testing.assert_array_equal(probabilities.argmax(1), expected.predicted_index)
     saved = expected[["prob_0", "prob_1", "prob_2"]].to_numpy()
-    np.testing.assert_allclose(probabilities, saved, rtol=1e-4, atol=1e-5)
+    # GPU cuDNN allowed TF32 convolutions. CPU FP32 differs slightly (see development log).
+    np.testing.assert_allclose(probabilities, saved, rtol=0, atol=1e-4)
     return {"verified_files": len(checksums), "run_id": meta["run_id"], "matched_labels": len(selected),
             "device": "cpu", "max_probability_difference": float(np.abs(probabilities - saved).max())}
 
