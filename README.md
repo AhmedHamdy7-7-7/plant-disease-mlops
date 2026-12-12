@@ -30,7 +30,14 @@ Yasin Abdallah's [executed notebook](notebooks/07_explainable_ai.ipynb) explains
 
 On the error image, resetting only the copied convolutional head with seed 42 gave [Spearman correlation -0.4608](outputs/metrics/xai/randomization_sanity_check.csv) for the fixed healthy target. This is a single-image sensitivity check. Retrospective MLflow run `ca6a0c7c066149e0a939019e1e0c5e7f` in `potato-xai` records the local analysis and randomization evidence. See the [run table](outputs/submission_evidence/runs.csv), [metrics](outputs/submission_evidence/xai-run.png) and [artifact view](outputs/submission_evidence/xai-artifacts.png).
 
-The manuscript reports global Grad-CAM and transformation stability. Their executable code and numerical exports were unavailable at integration, so neither result was independently verified or logged. No independent field evaluation was completed.
+### Post-submission reproducibility supplement
+
+The [submitted revision](https://github.com/AhmedHamdy7-7-7/plant-disease-mlops/tree/adc833a6d5ac6ab7c80d791668a9c6c0480aa718) included the independently reproduced local Grad-CAM and randomization check. Yasin Abdallah supplied the [global and stability script](scripts/xai_global_stability.py), figures and CSVs after submission. Only the script paths were adapted. This review checked the code, sample identities and saved statistics without rerunning either analysis. The original MLflow run excludes this supplement.
+
+- [Global maps](outputs/figures/xai/class_aggregated_gradcam.png) average separately normalized maps for [322 correct predictions](outputs/metrics/xai/class_aggregated_gradcam_summary.csv) (150 early, 149 late, 23 healthy). The error is excluded. Unaligned images and individual scaling limit spatial and magnitude comparisons.
+- [Stability](outputs/figures/xai/gradcam_stability.png) uses the same nine selected examples with fixed true-class targets. The [18 observations](outputs/metrics/xai/gradcam_stability.csv) give [mean Spearman correlations](outputs/metrics/xai/gradcam_stability_summary.csv) of 0.8885 after inverse-aligning horizontal flips and 0.9948 after increasing brightness by 6%. Neither transformation changed a recorded prediction. This small sample cannot establish general robustness. No independent field evaluation was completed.
+
+The script uses the same private handover and raw inputs described below. Use a scratch checkout for any future execution because it writes to the saved figure and CSV paths.
 
 To repeat the notebook, start from the repository root with the private handover extracted to `yasin_handover/` and the original images under `data/raw/`. Use a scratch copy because the notebook writes figures and CSVs under `outputs/`.
 
