@@ -1,0 +1,37 @@
+{
+  "pretrained": true,
+  "weighted": true,
+  "augmentation": false,
+  "schedule": "partial",
+  "seed": 42,
+  "architecture": "tf_efficientnetv2_b0",
+  "variable": "noaug",
+  "reference_run_id": "66408a1fd1544946a21867f95bb9ed46",
+  "weights": "tf_efficientnetv2_b0.in1k",
+  "class_weights": [
+    0.7171428203582764,
+    0.7171428203582764,
+    4.735848903656006
+  ],
+  "batch": 16,
+  "amp": true,
+  "optimizer": "AdamW",
+  "weight_decay": 0.0001,
+  "patience": 3,
+  "phases": {
+    "frozen": {
+      "lr": 0.001,
+      "epochs": 5
+    },
+    "fine_tune": {
+      "lr": 0.0001,
+      "epochs": 10
+    }
+  },
+  "image_size": 224,
+  "transforms": "Compose(\n    Resize(size=[224, 224], interpolation=bicubic, max_size=None, antialias=True)\n    ToTensor()\n    Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))\n)",
+  "family": "ablations",
+  "scope": "Post-primary exploratory \u2022 validation only",
+  "protocol_sha256": "0a0ae26f6eb1947a96f8a5a4748a5640876c1cb4e4a8b3509117bd73d14f87c7",
+  "manifest_sha256": "f8a23716a3d0128ad1f7a7769a3217e50abb953b290732c3ac9baa574bdf85c9"
+}

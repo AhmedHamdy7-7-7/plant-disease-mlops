@@ -1,0 +1,69 @@
+{
+  "spec": {
+    "pretrained": false,
+    "weighted": true,
+    "augmentation": true,
+    "schedule": "full",
+    "seed": 42,
+    "architecture": "tf_efficientnetv2_b0",
+    "variable": "random",
+    "reference_run_id": "42c0161d1614457abb76024c1bdedd15",
+    "weights": "random",
+    "class_weights": [
+      0.7171428203582764,
+      0.7171428203582764,
+      4.735848903656006
+    ],
+    "batch": 16,
+    "amp": true,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "patience": 0,
+    "phases": {
+      "full": {
+        "epochs": 8,
+        "lr": 0.001
+      }
+    },
+    "image_size": 224,
+    "transforms": "Compose(\n    Resize(size=[224, 224], interpolation=bicubic, max_size=None, antialias=True)\n    RandomHorizontalFlip(p=0.5)\n    ColorJitter(brightness=(0.94, 1.06), contrast=(0.94, 1.06), saturation=None, hue=None)\n    ToTensor()\n    Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))\n)",
+    "family": "ablations",
+    "scope": "Post-primary exploratory \u2022 validation only",
+    "protocol_sha256": "0a0ae26f6eb1947a96f8a5a4748a5640876c1cb4e4a8b3509117bd73d14f87c7",
+    "manifest_sha256": "f8a23716a3d0128ad1f7a7769a3217e50abb953b290732c3ac9baa574bdf85c9"
+  },
+  "git": {
+    "commit": "64fe26d392ad4b84b63ed0bbdb698acf2e21e6e2",
+    "dirty": true,
+    "branch": "feature/supplementary-experiments"
+  },
+  "run_id": "6663281cc21e4eb389122d79a3404c15",
+  "best_epoch": 7,
+  "best_stage": "full",
+  "accuracy": 0.9535603715170279,
+  "balanced_accuracy": 0.9666666666666667,
+  "macro_f1": 0.966666296292181,
+  "majority_f1": 0.9499994444382716,
+  "early_precision": 0.9530201342281879,
+  "early_recall": 0.9466666666666667,
+  "early_f1": 0.9498327759197325,
+  "late_precision": 0.9470198675496688,
+  "late_recall": 0.9533333333333334,
+  "late_f1": 0.9501661129568106,
+  "healthy_precision": 1.0,
+  "healthy_recall": 1.0,
+  "healthy_f1": 1.0,
+  "duration_s": 210.5336231000001,
+  "epochs": 8,
+  "peak_mib": 583.1591796875,
+  "full_trainable": 5862547,
+  "parameters": 5862547,
+  "files": {
+    "6663281cc21e4eb389122d79a3404c15/best.pt": "dbd866dbfa360aaa0a7a72b779b7a1633f176b6328567508801dd4a2fd30e1bc",
+    "6663281cc21e4eb389122d79a3404c15/config.json": "56ec89481c4b529ec12b87b2d97d948b16a1c152f14d64c06a995998a64a3ec1",
+    "6663281cc21e4eb389122d79a3404c15/curves.png": "ed3d714385190c99bdf7a9abb7de181aa2e3e9aab5f9561592b534414ccbdf93",
+    "6663281cc21e4eb389122d79a3404c15/history.csv": "d3f127a2d5073fb36cb5de0ca9e000985ba8819fd649d9e623dff762cb2b2949",
+    "6663281cc21e4eb389122d79a3404c15/validation.csv": "3ed34dc3652642a08bc8111302878c05b21bbe0f2f90579f8e52111319ca827b",
+    "6663281cc21e4eb389122d79a3404c15/validation_report.json": "d7f7ce47334e6d29e31f223ede4b7f54b57f69f6d4f77e0da65c1759b72e5dfa"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "Potato___Early_blight": {
+    "precision": 0.9530201342281879,
+    "recall": 0.9466666666666667,
+    "f1-score": 0.9498327759197325,
+    "support": 150.0
+  },
+  "Potato___Late_blight": {
+    "precision": 0.9470198675496688,
+    "recall": 0.9533333333333334,
+    "f1-score": 0.9501661129568106,
+    "support": 150.0
+  },
+  "Potato___healthy": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 23.0
+  },
+  "accuracy": 0.9535603715170279,
+  "macro avg": {
+    "precision": 0.9666800005926189,
+    "recall": 0.9666666666666667,
+    "f1-score": 0.966666296292181,
+    "support": 323.0
+  },
+  "weighted avg": {
+    "precision": 0.953578948194051,
+    "recall": 0.9535603715170279,
+    "f1-score": 0.9535598555154224,
+    "support": 323.0
+  }
+}

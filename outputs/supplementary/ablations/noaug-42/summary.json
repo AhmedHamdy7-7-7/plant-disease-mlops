@@ -1,0 +1,74 @@
+{
+  "spec": {
+    "pretrained": true,
+    "weighted": true,
+    "augmentation": false,
+    "schedule": "partial",
+    "seed": 42,
+    "architecture": "tf_efficientnetv2_b0",
+    "variable": "noaug",
+    "reference_run_id": "66408a1fd1544946a21867f95bb9ed46",
+    "weights": "tf_efficientnetv2_b0.in1k",
+    "class_weights": [
+      0.7171428203582764,
+      0.7171428203582764,
+      4.735848903656006
+    ],
+    "batch": 16,
+    "amp": true,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "patience": 3,
+    "phases": {
+      "frozen": {
+        "lr": 0.001,
+        "epochs": 5
+      },
+      "fine_tune": {
+        "lr": 0.0001,
+        "epochs": 10
+      }
+    },
+    "image_size": 224,
+    "transforms": "Compose(\n    Resize(size=[224, 224], interpolation=bicubic, max_size=None, antialias=True)\n    ToTensor()\n    Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))\n)",
+    "family": "ablations",
+    "scope": "Post-primary exploratory \u2022 validation only",
+    "protocol_sha256": "0a0ae26f6eb1947a96f8a5a4748a5640876c1cb4e4a8b3509117bd73d14f87c7",
+    "manifest_sha256": "f8a23716a3d0128ad1f7a7769a3217e50abb953b290732c3ac9baa574bdf85c9"
+  },
+  "git": {
+    "commit": "2a2cb59ad487fd97ffdb7b9108060cde0a905807",
+    "dirty": true,
+    "branch": "feature/supplementary-experiments"
+  },
+  "run_id": "d6cee0e7f87c492589d7cfac123228e1",
+  "best_epoch": 7,
+  "best_stage": "fine_tune",
+  "accuracy": 0.9969040247678018,
+  "balanced_accuracy": 0.9977777777777778,
+  "macro_f1": 0.991792974216656,
+  "majority_f1": 0.9983277591973244,
+  "early_precision": 1.0,
+  "early_recall": 1.0,
+  "early_f1": 1.0,
+  "late_precision": 1.0,
+  "late_recall": 0.9933333333333333,
+  "late_f1": 0.9966555183946488,
+  "healthy_precision": 0.9583333333333334,
+  "healthy_recall": 1.0,
+  "healthy_f1": 0.9787234042553191,
+  "duration_s": 72.37945500000001,
+  "epochs": 10,
+  "peak_mib": 213.71630859375,
+  "frozen_trainable": 3843,
+  "fine_tune_trainable": 4490543,
+  "parameters": 5862547,
+  "files": {
+    "d6cee0e7f87c492589d7cfac123228e1/best.pt": "1ac2425dd9b36db6de17f038f243372a9abe1266cdc45589ad77386119586ee5",
+    "d6cee0e7f87c492589d7cfac123228e1/config.json": "16d98b944ab380043e96f563c8678e9c33f35c2517a307eda9225ca930f8a1eb",
+    "d6cee0e7f87c492589d7cfac123228e1/curves.png": "021c07c7bce718251d8832ae8e2285b6fe9b69fa12f62ed579425701c34e1a47",
+    "d6cee0e7f87c492589d7cfac123228e1/history.csv": "75b5f41e707ee834a42fa35387be12e88af11e63d8e2e3b01edf0259158f0c15",
+    "d6cee0e7f87c492589d7cfac123228e1/validation.csv": "86a776a3895a0eb4c481ece3ebe12af670c399206da54177eef8a25fe48e8eef",
+    "d6cee0e7f87c492589d7cfac123228e1/validation_report.json": "22f3ee55b8916c39c019d2a8ad2612a7d2b86a71c3524170834a0bcb2ee25687"
+  }
+}
