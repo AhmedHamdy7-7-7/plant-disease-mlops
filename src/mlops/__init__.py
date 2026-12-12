@@ -3,6 +3,7 @@
 import json
 import platform
 import subprocess
+import sys
 from importlib.metadata import version
 from pathlib import Path
 
@@ -62,6 +63,8 @@ def verified_lock() -> dict:
 
 
 def connect(experiment: str) -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     mlflow.set_tracking_uri(URI)
     mlflow.set_registry_uri(URI)
     mlflow.set_experiment("potato-" + experiment)
