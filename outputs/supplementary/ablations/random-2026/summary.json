@@ -1,0 +1,69 @@
+{
+  "spec": {
+    "pretrained": false,
+    "weighted": true,
+    "augmentation": true,
+    "schedule": "full",
+    "seed": 2026,
+    "architecture": "tf_efficientnetv2_b0",
+    "variable": "random",
+    "reference_run_id": "da4cfa5212b3427ebe64d5014acd04d2",
+    "weights": "random",
+    "class_weights": [
+      0.7171428203582764,
+      0.7171428203582764,
+      4.735848903656006
+    ],
+    "batch": 16,
+    "amp": true,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "patience": 0,
+    "phases": {
+      "full": {
+        "epochs": 8,
+        "lr": 0.001
+      }
+    },
+    "image_size": 224,
+    "transforms": "Compose(\n    Resize(size=[224, 224], interpolation=bicubic, max_size=None, antialias=True)\n    RandomHorizontalFlip(p=0.5)\n    ColorJitter(brightness=(0.94, 1.06), contrast=(0.94, 1.06), saturation=None, hue=None)\n    ToTensor()\n    Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))\n)",
+    "family": "ablations",
+    "scope": "Post-primary exploratory \u2022 validation only",
+    "protocol_sha256": "0a0ae26f6eb1947a96f8a5a4748a5640876c1cb4e4a8b3509117bd73d14f87c7",
+    "manifest_sha256": "f8a23716a3d0128ad1f7a7769a3217e50abb953b290732c3ac9baa574bdf85c9"
+  },
+  "git": {
+    "commit": "09f98ea67f6d0af6026c080ea4947719ecce42dd",
+    "dirty": true,
+    "branch": "feature/supplementary-experiments"
+  },
+  "run_id": "73d4bcd2ee534c16af242f4975acff34",
+  "best_epoch": 5,
+  "best_stage": "full",
+  "accuracy": 0.9566563467492261,
+  "balanced_accuracy": 0.9443478260869566,
+  "macro_f1": 0.9337177190625466,
+  "majority_f1": 0.96307657859382,
+  "early_precision": 0.9928571428571429,
+  "early_recall": 0.9266666666666666,
+  "early_f1": 0.9586206896551724,
+  "late_precision": 0.9430379746835443,
+  "late_recall": 0.9933333333333333,
+  "late_f1": 0.9675324675324676,
+  "healthy_precision": 0.84,
+  "healthy_recall": 0.9130434782608695,
+  "healthy_f1": 0.875,
+  "duration_s": 206.8597722999998,
+  "epochs": 8,
+  "peak_mib": 583.1591796875,
+  "full_trainable": 5862547,
+  "parameters": 5862547,
+  "files": {
+    "73d4bcd2ee534c16af242f4975acff34/best.pt": "ae22edab1e5b1eb160b077ad95e152bdb39cad61fbcfdefe668e362cf4ef33f0",
+    "73d4bcd2ee534c16af242f4975acff34/config.json": "b5aba8d914c9770107b5e20bea705eb0e30f29fea137700f64da291d410bf425",
+    "73d4bcd2ee534c16af242f4975acff34/curves.png": "25c275ae0f8945c826131425812aaf6d4e596540301feaa2e13dfde7567d245a",
+    "73d4bcd2ee534c16af242f4975acff34/history.csv": "7ce67a3c9795a67eb63031d54c0b96088c75e51f933e4d46303bf04fd55e5e04",
+    "73d4bcd2ee534c16af242f4975acff34/validation.csv": "f125d8b441216792deeaa6dc6d32f1be617668120288fc9c449781615177b40a",
+    "73d4bcd2ee534c16af242f4975acff34/validation_report.json": "e778dbd2f92c0545e413a10b5b14127b0ce56fbc9a1a32fd924c85871c43344b"
+  }
+}

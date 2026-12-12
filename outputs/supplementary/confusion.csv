@@ -35,3 +35,21 @@ seed,arm,actual,Early blight,Late blight,Healthy
 123,staged,Early blight,150,0,0
 123,staged,Late blight,0,150,0
 123,staged,Healthy,0,0,23
+2026,imagenet,Early blight,150,0,0
+2026,imagenet,Late blight,0,150,0
+2026,imagenet,Healthy,0,0,23
+2026,random,Early blight,139,7,4
+2026,random,Late blight,1,149,0
+2026,random,Healthy,0,2,21
+2026,unweighted,Early blight,150,0,0
+2026,unweighted,Late blight,0,150,0
+2026,unweighted,Healthy,0,0,23
+2026,noaug,Early blight,150,0,0
+2026,noaug,Late blight,1,149,0
+2026,noaug,Healthy,0,0,23
+2026,head,Early blight,150,0,0
+2026,head,Late blight,2,142,6
+2026,head,Healthy,0,0,23
+2026,staged,Early blight,150,0,0
+2026,staged,Late blight,0,150,0
+2026,staged,Healthy,0,0,23

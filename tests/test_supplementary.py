@@ -163,3 +163,31 @@ def test_saved_calibration_recomputed():
     metrics, _, _, cuts = reliability(rows.target, p, protocol()["bins"], protocol()["thresholds"])
     assert metrics == pytest.approx(cal["metrics"])
     assert cuts == cal["thresholds"]
+
+
+def test_training_rows_and_matched_budgets():
+    rows = read_partition("validation")
+    summaries = pd.read_csv(OUT/"summary.csv")
+    for seed, block in summaries.groupby("seed"):
+        assert not block.arm.duplicated().any()
+        table = block.set_index("arm")
+        staged = table.loc["staged", "run_id"]
+        for arm, record in table.iterrows():
+            if arm == "staged":
+                continue
+            path = OUT/"ablations"/f"{arm}-{seed}"
+            item = read(path/"summary.json")
+            spec = item["spec"]
+            assert record.run_id == item["run_id"]
+            expected = table.loc["imagenet", "run_id"] if arm == "random" else staged
+            assert spec["reference_run_id"] == expected
+            val = pd.read_csv(path/record.run_id/"validation.csv")
+            assert val[["path", "target"]].equals(rows[["path", "target"]])
+            for key, value in scores(rows.target, val.pred).items():
+                assert record[key] == pytest.approx(value)
+            if arm in ("imagenet", "random"):
+                assert item["epochs"] == protocol()["end_to_end"]["epochs"]
+                assert item["full_trainable"] == item["parameters"]
+            if arm == "head":
+                assert item["head_trainable"] == item["frozen_trainable"]
+        assert table.loc["imagenet", "first_trainable"] == table.loc["random", "first_trainable"]

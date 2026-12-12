@@ -1,0 +1,74 @@
+{
+  "spec": {
+    "pretrained": true,
+    "weighted": true,
+    "augmentation": true,
+    "schedule": "head",
+    "seed": 2026,
+    "architecture": "tf_efficientnetv2_b0",
+    "variable": "head",
+    "reference_run_id": "800f941015214454abaa2cff1913e1ac",
+    "weights": "tf_efficientnetv2_b0.in1k",
+    "class_weights": [
+      0.7171428203582764,
+      0.7171428203582764,
+      4.735848903656006
+    ],
+    "batch": 16,
+    "amp": true,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "patience": 3,
+    "phases": {
+      "frozen": {
+        "lr": 0.001,
+        "epochs": 5
+      },
+      "head": {
+        "lr": 0.0001,
+        "epochs": 10
+      }
+    },
+    "image_size": 224,
+    "transforms": "Compose(\n    Resize(size=[224, 224], interpolation=bicubic, max_size=None, antialias=True)\n    RandomHorizontalFlip(p=0.5)\n    ColorJitter(brightness=(0.94, 1.06), contrast=(0.94, 1.06), saturation=None, hue=None)\n    ToTensor()\n    Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))\n)",
+    "family": "ablations",
+    "scope": "Post-primary exploratory \u2022 validation only",
+    "protocol_sha256": "0a0ae26f6eb1947a96f8a5a4748a5640876c1cb4e4a8b3509117bd73d14f87c7",
+    "manifest_sha256": "f8a23716a3d0128ad1f7a7769a3217e50abb953b290732c3ac9baa574bdf85c9"
+  },
+  "git": {
+    "commit": "09f98ea67f6d0af6026c080ea4947719ecce42dd",
+    "dirty": true,
+    "branch": "feature/supplementary-experiments"
+  },
+  "run_id": "8c99220947fb40cbba8fb6ff0bad5ea5",
+  "best_epoch": 3,
+  "best_stage": "frozen",
+  "accuracy": 0.9752321981424149,
+  "balanced_accuracy": 0.9822222222222222,
+  "macro_f1": 0.9501985359283736,
+  "majority_f1": 0.982990111584868,
+  "early_precision": 0.9868421052631579,
+  "early_recall": 1.0,
+  "early_f1": 0.9933774834437086,
+  "late_precision": 1.0,
+  "late_recall": 0.9466666666666667,
+  "late_f1": 0.9726027397260274,
+  "healthy_precision": 0.7931034482758621,
+  "healthy_recall": 1.0,
+  "healthy_f1": 0.8846153846153846,
+  "duration_s": 54.50531779999983,
+  "epochs": 9,
+  "peak_mib": 94.2744140625,
+  "frozen_trainable": 3843,
+  "head_trainable": 3843,
+  "parameters": 5862547,
+  "files": {
+    "8c99220947fb40cbba8fb6ff0bad5ea5/best.pt": "5a5eee3eaff08bb6ab9be28fad75361fdfe81b0b528e2a249979044e30d3b439",
+    "8c99220947fb40cbba8fb6ff0bad5ea5/config.json": "081e45432b527af4da1a9aab31b5a639a6f5de53acf1a15b5c20f99c6aa75792",
+    "8c99220947fb40cbba8fb6ff0bad5ea5/curves.png": "1bfd7dc9732f60a014deade26b8b3cc963916ab465cd650093921f420287d028",
+    "8c99220947fb40cbba8fb6ff0bad5ea5/history.csv": "6713d69e4b871bf764cd18c53839e2af8c1877ba56c41fe7248c92b11c1c6751",
+    "8c99220947fb40cbba8fb6ff0bad5ea5/validation.csv": "0540edc364d8b7eabebbb5f36009aaedef884b748229d00f0c750d44e7e7337d",
+    "8c99220947fb40cbba8fb6ff0bad5ea5/validation_report.json": "5cda243bff18cfbcba371d24ee1d995494d55556303e2f7ea3d22053476f2acc"
+  }
+}

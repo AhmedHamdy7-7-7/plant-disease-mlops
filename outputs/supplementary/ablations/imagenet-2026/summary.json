@@ -1,0 +1,69 @@
+{
+  "spec": {
+    "pretrained": true,
+    "weighted": true,
+    "augmentation": true,
+    "schedule": "full",
+    "seed": 2026,
+    "architecture": "tf_efficientnetv2_b0",
+    "variable": "imagenet",
+    "reference_run_id": "800f941015214454abaa2cff1913e1ac",
+    "weights": "tf_efficientnetv2_b0.in1k",
+    "class_weights": [
+      0.7171428203582764,
+      0.7171428203582764,
+      4.735848903656006
+    ],
+    "batch": 16,
+    "amp": true,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "patience": 0,
+    "phases": {
+      "full": {
+        "epochs": 8,
+        "lr": 0.001
+      }
+    },
+    "image_size": 224,
+    "transforms": "Compose(\n    Resize(size=[224, 224], interpolation=bicubic, max_size=None, antialias=True)\n    RandomHorizontalFlip(p=0.5)\n    ColorJitter(brightness=(0.94, 1.06), contrast=(0.94, 1.06), saturation=None, hue=None)\n    ToTensor()\n    Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))\n)",
+    "family": "ablations",
+    "scope": "Post-primary exploratory \u2022 validation only",
+    "protocol_sha256": "0a0ae26f6eb1947a96f8a5a4748a5640876c1cb4e4a8b3509117bd73d14f87c7",
+    "manifest_sha256": "f8a23716a3d0128ad1f7a7769a3217e50abb953b290732c3ac9baa574bdf85c9"
+  },
+  "git": {
+    "commit": "3b99f6825a1af68823c7e3dd0d0ff9fa4d9429d5",
+    "dirty": true,
+    "branch": "feature/supplementary-experiments"
+  },
+  "run_id": "da4cfa5212b3427ebe64d5014acd04d2",
+  "best_epoch": 6,
+  "best_stage": "full",
+  "accuracy": 1.0,
+  "balanced_accuracy": 1.0,
+  "macro_f1": 1.0,
+  "majority_f1": 1.0,
+  "early_precision": 1.0,
+  "early_recall": 1.0,
+  "early_f1": 1.0,
+  "late_precision": 1.0,
+  "late_recall": 1.0,
+  "late_f1": 1.0,
+  "healthy_precision": 1.0,
+  "healthy_recall": 1.0,
+  "healthy_f1": 1.0,
+  "duration_s": 204.51806320000014,
+  "epochs": 8,
+  "peak_mib": 583.1591796875,
+  "full_trainable": 5862547,
+  "parameters": 5862547,
+  "files": {
+    "da4cfa5212b3427ebe64d5014acd04d2/best.pt": "387ba47e490c73e311f752a7bc91d96b77d691c9c3fe313f9a571c708b5cf5fb",
+    "da4cfa5212b3427ebe64d5014acd04d2/config.json": "b518c878a01f620ac9e8e3f1a4b2f8cf6bdf2666988944d5d22c4ad0978c705a",
+    "da4cfa5212b3427ebe64d5014acd04d2/curves.png": "9cfdfbcfc83674704951f75f4e73a71bfd101496cd2e34dfc7ca1429136247d9",
+    "da4cfa5212b3427ebe64d5014acd04d2/history.csv": "dd762084dea4dbffae8c139216fcb7676bfcd02cd45049906aeda75e31b0e374",
+    "da4cfa5212b3427ebe64d5014acd04d2/validation.csv": "20851972da258f0c527fad5d244ddfcb3fd9bc9199262e7592cd5b1573fa3c74",
+    "da4cfa5212b3427ebe64d5014acd04d2/validation_report.json": "a533f6a7814d7203fe9c5869cdda7d90fda8790cf3b0f33cf0d5a2dfecac693a"
+  }
+}
