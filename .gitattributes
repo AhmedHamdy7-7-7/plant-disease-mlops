@@ -5,3 +5,6 @@ outputs/results/*.json -text
 outputs/results/*.csv -text
 *.py text eol=lf
 *.ipynb text eol=lf
+outputs/metrics/xai/class_aggregated_gradcam_summary.csv -text whitespace=cr-at-eol
+outputs/metrics/xai/gradcam_stability.csv -text whitespace=cr-at-eol
+outputs/metrics/xai/gradcam_stability_summary.csv -text whitespace=cr-at-eol
