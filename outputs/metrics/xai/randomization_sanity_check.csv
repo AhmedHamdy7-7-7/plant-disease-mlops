@@ -1,0 +1,2 @@
+sample_id,target_class,randomized_layer,seed,spearman_correlation,constant_map,original_state_unchanged,checkpoint_unchanged
+fce34fbe7639f1f957fb5af214b7b99e6f126d95a006285ed29ecbed036f4a17,Potato___healthy,conv_head,42,-0.46084424706792676,False,True,True
