@@ -29,4 +29,4 @@ The lightweight baseline follows the motivation in §2.2. MobileNetV2 and Effici
 
 ## Stage boundary
 
-This stage covers setup, dataset acquisition, audit, group-aware partitioning and preprocessing. Training, evaluation, attribution, registration and publication remain pending. See the [plan](EXPERIMENT_PLAN.md) for the sequence and [rubric](REQUIREMENTS_TRACEABILITY.md) for acceptance evidence.
+Ahmed owns training, the development split experiment, validation ranking, frozen evaluation, MLflow and portable handover. Yasin owns deeper interpretation and figures, Grad-CAM and sanity checks, background analysis, possible independent field evaluation and the updated paper. The [integration guide](YASIN_INTEGRATION.md) defines shared interfaces. See the [plan](EXPERIMENT_PLAN.md) for the sequence and [rubric](REQUIREMENTS_TRACEABILITY.md) for acceptance evidence.

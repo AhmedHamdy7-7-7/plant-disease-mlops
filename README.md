@@ -4,11 +4,11 @@
 Ahmed Hamdy (202302093) · Yasin Abdallah (202302084)  
 Submission deadline — December 13, 2026
 
-**Data preparation stage.** Phase 1 proposed the full 38-class PlantVillage benchmark. Phase 2 uses the instructor-approved, three-class potato subset from [Kaggle](https://www.kaggle.com/datasets/emmarex/plantdisease). The original feedback-adjusted review is preserved in references. No models have been trained.
+Phase 1 proposed the full 38-class PlantVillage benchmark. Phase 2 uses the instructor-approved, three-class potato subset from [Kaggle](https://www.kaggle.com/datasets/emmarex/plantdisease). The revised review is preserved in references.
 
 [Executed audit](notebooks/01_data_audit.ipynb) · [Executed preprocessing](notebooks/02_preprocessing.ipynb) · [Split checks](outputs/metrics/audit.json) · [Manifest checksums](data/manifests/v1/lock.json)
 
-We will compare a lightweight CNN, MobileNetV2 and EfficientNetV2-B0 on the same potato partitions. The study asks how grouping affects estimates, whether transfer helps, where models look and whether performance carries to field photographs.
+We compare a lightweight CNN, MobileNetV2 and EfficientNetV2-B0 on the same potato partitions. The study asks how grouping affects estimates, whether transfer helps, where models look and whether performance carries to field photographs.
 
 [Scope](docs/PROJECT_SPEC.md) · [Protocol](docs/EXPERIMENT_PLAN.md) · [Assessment checklist](docs/REQUIREMENTS_TRACEABILITY.md) · [Data card](docs/DATA_CARD.md) · [Provisional model card](docs/MODEL_CARD.md) · [Development log](docs/DEVELOPMENT_LOG.md)
 
@@ -83,12 +83,61 @@ To refresh the evidence notebooks from their saved audit tables and development 
 Use auto, cpu or cuda for the device. Keep workers at zero on Windows until guarded multiprocessing has been tested. Seed before model construction and pass the returned generator and seed_worker to future loaders. Seeds improve repeatability without guaranteeing identical results across software or hardware.
 
 - data/raw and data/external are local only. Versioned partitions are under data/manifests/v1.
-- src/data and src/utils contain the data pipeline and shared utilities. Run scripts as modules from the root.
+- src/data and src/utils contain the input pipeline. src/models, src/training, src/evaluation and src/mlops implement the research workflow. Run scripts as modules from the root.
 - notebooks contains executed workflows with real outputs. outputs holds figures, metrics, local checkpoints and MLflow evidence.
 - references preserves course materials. Check redistribution rights before sharing. paper is reserved for the updated paper.
 
 ## Team workflow
 
-Keep the original group. Once GitHub publication is authorized, use one shared repository. Each student uses their own GitHub identity and verified commit email, takes a defined task, creates a branch, commits their own work and requests peer review. Link changes to the assessment checklist. Review diffs for secrets, data and oversized artifacts before staging. Never backfill contributions. Record the commit and manifest hash with each experiment.
+Use the [shared repository](https://github.com/AhmedHamdy7-7-7/plant-disease-mlops) and one feature branch per contributor. Each student uses their own GitHub identity and verified commit email, commits their own work and requests peer review. Link changes to the assessment checklist. Review diffs for secrets, data and oversized artifacts before staging. Never backfill contributions. Record the commit and manifest hash with each experiment.
 
 Run tests before merge and rerun notebooks from a clean kernel with outputs saved. For final evaluation retain the original execution and use saved predictions for downstream reporting. Never repeat a locked test for a notebook refresh. Follow the [submission and discussion checklist](docs/REQUIREMENTS_TRACEABILITY.md) before the deadline.
+
+## Local tracking and experiment reproduction
+
+Run PowerShell from the repository root. The local server uses http://127.0.0.1:5000 with SQLite in mlflow.db and served artifacts under mlartifacts. Keep both together and private. The helper writes a process record and logs to tmp. Use start only if status shows the server is offline. Stop only after all clients have finished logging.
+
+```powershell
+.\scripts\tracking.ps1 status
+.\scripts\tracking.ps1 start
+# When all tracking activity has ended
+.\scripts\tracking.ps1 stop
+```
+
+For analysis, use the stored output tables and executed notebooks. For Yasin, follow [the integration guide](docs/YASIN_INTEGRATION.md) and use the ZIP supplied separately. The Git repository excludes raw images, weights and the local tracking database.
+
+**Independent reproduction only.** Use a separate clean checkout of the implementation commit listed in HANDOVER.md, with the v1 manifests restored as above, a fresh local tracking backend and no outputs/results directory. Do not delete the existing archive of evidence. Use the same Python environment, GPU and tracking settings, and start the local server before training. Run in order. No changes to the protocol are permitted after selection.
+
+```powershell
+$env:PYTHONIOENCODING = 'utf-8'
+$env:MLFLOW_DISABLE_AGENT_HINT = '1'
+.\.venv\Scripts\python.exe -m scripts.weights
+.\.venv\Scripts\python.exe -m scripts.train benchmark
+.\.venv\Scripts\python.exe -m scripts.train primary
+.\.venv\Scripts\python.exe -m scripts.train random
+.\.venv\Scripts\python.exe -m scripts.research compare
+.\.venv\Scripts\python.exe -m scripts.research latency
+.\.venv\Scripts\python.exe -m scripts.research freeze
+.\.venv\Scripts\python.exe -m scripts.research final-test
+.\.venv\Scripts\python.exe -m scripts.registry register
+.\.venv\Scripts\python.exe -m scripts.registry verify
+.\.venv\Scripts\python.exe -m scripts.registry export
+.\.venv\Scripts\python.exe -m scripts.summarize
+```
+
+Training resumes by skipping confirmed completed runs, restarting an interrupted fit from its original seed with a new run ID. Best checkpoints are saved atomically. A CUDA allocation failure in benchmarking retries all profiles at 8 and then 4. A primary failure stops the sequence. Keep the same batch size across a reported matrix. Exact bitwise reproducibility across devices is not guaranteed. The selection file disables further training. During evaluation, reissuing final-test after interruption reuses completed prediction files and verifies checksums. Never rerun a completed test to revise a model.
+
+With the local registry running, the following loads the selected champion and the runner-up as CPU PT2 modules for inference on **preprocessed float32 NCHW** tensors. The portable eager checkpoint is the appropriate interface for convolution hooks.
+
+```python
+import mlflow
+import mlflow.pytorch
+
+mlflow.set_tracking_uri("http://127.0.0.1:5000")
+champion = mlflow.pytorch.load_model("models:/PotatoDiseaseClassifier@champion")
+challenger = mlflow.pytorch.load_model("models:/PotatoDiseaseClassifier@challenger")
+```
+
+Run offline tests with `python -m pytest -q`. To include the three read-only integration tests after registration, set `$env:CHECK_MLFLOW='1'` first and use Ahmed's local server with its original artifacts and checkpoints. No test creates a synthetic tracking run.
+
+After capturing screenshots in outputs/mlflow_evidence, create the transfer bundle once with `python -m scripts.package_handover`. It refuses to replace an existing bundle. Use `python -m scripts.verify_handover` to check an extracted copy.
