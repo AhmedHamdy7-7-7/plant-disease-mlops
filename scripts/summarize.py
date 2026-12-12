@@ -17,14 +17,15 @@ def compare_plot(table):
     for ax, col, title in zip(axes, ["val_f1", "macro_f1"], ["Validation", "Locked test"]):
         for i, row in table.iterrows():
             value = row[col + "_mean"]
-            ax.errorbar(value, i, xerr=row[col + "_sd"], capsize=5, fmt="o",
+            spread = row["val_f1_sd" if col == "val_f1" else "macro_f1_std"]
+            ax.errorbar(value, i, xerr=spread, capsize=5, fmt="o",
                         color=["#097268", "#2C598D", "#B35528"][i], ms=8)
             ax.text(value, i - .19, f"{value:.4f}", ha="center", fontsize=9)
         ax.set(yticks=[0,1,2], yticklabels=table.profile.map(DISPLAY), xlabel="Macro-F1",
                title=title, ylim=(2.6, -.6))
         ax.grid(axis="x", alpha=.2)
         ax.spines[["top","right","left"]].set_visible(False)
-        ax.margins(x=.18)
+        ax.set_xlim(.94, 1.01)
     fig.suptitle("Three training seeds   /   mean and sample standard deviation")
     fig.savefig(R / "comparison.png", dpi=165)
     plt.close(fig)

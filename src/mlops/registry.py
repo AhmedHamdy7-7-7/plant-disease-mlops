@@ -79,13 +79,17 @@ def verify_aliases():
         with torch.no_grad():
             expected, actual = original(x), registered(x)
         torch.testing.assert_close(expected, actual, atol=1e-5, rtol=1e-4)
+        uri = f"models:/{REGISTERED}@{alias}"
+        served = torch.as_tensor(mlflow.pyfunc.load_model(uri).predict(x.numpy()))
+        torch.testing.assert_close(expected, served, atol=1e-5, rtol=1e-4)
         if not torch.equal(expected.argmax(1), actual.argmax(1)):
             raise ValueError("Prediction mismatch")
         data.append(dict(name=REGISTERED, version=version.version, alias=alias, source=version.source,
                          registry_run_id=version.run_id, primary_run_id=row["run_id"],
                          profile=row["profile"], architecture=row["architecture"], seed=row["seed"],
                          validation_macro_f1=row["best_val_macro_f1"], matches=len(x),
-                         max_logit_error=float((expected-actual).abs().max())))
+                         max_logit_error=float((expected-actual).abs().max()),
+                         cpu_pyfunc_error=float((expected-served).abs().max())))
     write(EVIDENCE / "registry.json", data)
     pd.DataFrame(data).to_csv(EVIDENCE / "registry.csv", index=False)
     print(data)
