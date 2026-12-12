@@ -1,0 +1,10 @@
+seed,arm,actual,Early blight,Late blight,Healthy
+42,imagenet,Early blight,150,0,0
+42,imagenet,Late blight,0,150,0
+42,imagenet,Healthy,0,0,23
+42,random,Early blight,142,8,0
+42,random,Late blight,7,143,0
+42,random,Healthy,0,0,23
+42,staged,Early blight,150,0,0
+42,staged,Late blight,0,150,0
+42,staged,Healthy,0,0,23

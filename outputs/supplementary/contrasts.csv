@@ -1,0 +1,2 @@
+comparison,n,accuracy_pp_mean,balanced_accuracy_pp_mean,macro_f1_pp_mean,majority_f1_pp_mean,early_precision_pp_mean,early_recall_pp_mean,early_f1_pp_mean,late_precision_pp_mean,late_recall_pp_mean,late_f1_pp_mean,healthy_precision_pp_mean,healthy_recall_pp_mean,healthy_f1_pp_mean
+A,1,4.643962848297212,3.3333333333333326,3.3333703707818962,5.000055556172844,4.697986577181212,5.333333333333334,5.0167224080267525,5.298013245033117,4.666666666666663,4.983388704318936,0.0,0.0,0.0
