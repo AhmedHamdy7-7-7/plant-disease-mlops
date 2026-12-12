@@ -1,0 +1,60 @@
+{
+  "reference_run_id": "97566557a1374ec2bbc3ab74b9f50f1a",
+  "seed": 123,
+  "weights": "MobileNet_V2_Weights.IMAGENET1K_V2",
+  "parameters": 2227715,
+  "architecture": "mobilenet_v2",
+  "checkpoint_sha256": "2da34a9b1d0f2e2806743cd041b0211ce79d6112a0d04e6962feb77c101d602d",
+  "trainable": 0,
+  "precision": "float32",
+  "batch": 16,
+  "transforms": "Compose(\n    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)\n    ToTensor()\n    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])\n)",
+  "variable": "perturbation",
+  "noise_seed": 42,
+  "levels": {
+    "dark": [
+      0.85,
+      0.65,
+      0.45
+    ],
+    "bright": [
+      1.15,
+      1.35,
+      1.55
+    ],
+    "contrast": [
+      0.8,
+      0.5,
+      0.25
+    ],
+    "blur": [
+      0.7,
+      1.5,
+      3
+    ],
+    "noise": [
+      5,
+      15,
+      30
+    ],
+    "jpeg": [
+      70,
+      35,
+      10
+    ],
+    "rotation": [
+      5,
+      15,
+      30
+    ],
+    "resolution": [
+      160,
+      96,
+      48
+    ]
+  },
+  "family": "robustness",
+  "scope": "Post-primary exploratory \u2022 validation only",
+  "protocol_sha256": "0a0ae26f6eb1947a96f8a5a4748a5640876c1cb4e4a8b3509117bd73d14f87c7",
+  "manifest_sha256": "f8a23716a3d0128ad1f7a7769a3217e50abb953b290732c3ac9baa574bdf85c9"
+}

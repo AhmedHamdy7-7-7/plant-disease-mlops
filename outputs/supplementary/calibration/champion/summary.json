@@ -1,0 +1,90 @@
+{
+  "spec": {
+    "reference_run_id": "66408a1fd1544946a21867f95bb9ed46",
+    "seed": 42,
+    "weights": "tf_efficientnetv2_b0.in1k",
+    "parameters": 5862547,
+    "architecture": "tf_efficientnetv2_b0",
+    "checkpoint_sha256": "184e558f13745805dc46b7666182c39a6a31505db8b34dd2e3d6268b1e8c1f78",
+    "trainable": 0,
+    "precision": "float32",
+    "batch": 16,
+    "transforms": "Compose(\n    Resize(size=[224, 224], interpolation=bicubic, max_size=None, antialias=True)\n    ToTensor()\n    Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))\n)",
+    "variable": "raw_softmax",
+    "source_run": "ee5b0c185ae345bc9e75ab0b8a8bb732",
+    "bins": 10,
+    "thresholds": [
+      0,
+      0.8,
+      0.9,
+      0.95,
+      0.99,
+      0.999
+    ],
+    "method": "Descriptive equal-width top-label ECE, summed Brier, natural NLL. No fitting.",
+    "family": "calibration",
+    "scope": "Post-primary exploratory \u2022 validation only",
+    "protocol_sha256": "0a0ae26f6eb1947a96f8a5a4748a5640876c1cb4e4a8b3509117bd73d14f87c7",
+    "manifest_sha256": "f8a23716a3d0128ad1f7a7769a3217e50abb953b290732c3ac9baa574bdf85c9"
+  },
+  "git": {
+    "commit": "2a2cb59ad487fd97ffdb7b9108060cde0a905807",
+    "dirty": true,
+    "branch": "feature/supplementary-experiments"
+  },
+  "run_id": "67bd7654d37c4878941b9124d907c805",
+  "metrics": {
+    "ece": 0.01920634297372562,
+    "brier": 0.006527024115146985,
+    "nll": 0.021373115980544154,
+    "confidence": 0.9807936570262743,
+    "accuracy": 1.0,
+    "errors": 0
+  },
+  "thresholds": [
+    {
+      "threshold": 0,
+      "accepted": 323,
+      "coverage": 1.0,
+      "risk": 0.0
+    },
+    {
+      "threshold": 0.8,
+      "accepted": 315,
+      "coverage": 0.9752321981424149,
+      "risk": 0.0
+    },
+    {
+      "threshold": 0.9,
+      "accepted": 303,
+      "coverage": 0.9380804953560371,
+      "risk": 0.0
+    },
+    {
+      "threshold": 0.95,
+      "accepted": 294,
+      "coverage": 0.9102167182662538,
+      "risk": 0.0
+    },
+    {
+      "threshold": 0.99,
+      "accepted": 259,
+      "coverage": 0.8018575851393189,
+      "risk": 0.0
+    },
+    {
+      "threshold": 0.999,
+      "accepted": 124,
+      "coverage": 0.38390092879256965,
+      "risk": 0.0
+    }
+  ],
+  "files": {
+    "67bd7654d37c4878941b9124d907c805/abstention.csv": "9028af415dad7e2a40edfd031dbeebe71c18596682d705a50ca2713958e0233d",
+    "67bd7654d37c4878941b9124d907c805/bins.csv": "c9741e3f432f5aff009cf94f28850786c72f82e71ddad6b3d26b316f1d45a722",
+    "67bd7654d37c4878941b9124d907c805/confidence.csv": "0114d71412face802fc608e9bdff1298c4e67c7e68973b156315918e09c68752",
+    "67bd7654d37c4878941b9124d907c805/config.json": "a871454b1ca9c1adca7065a1383c7dd666012bd65c21ad56c071f4fac5e24ea6",
+    "67bd7654d37c4878941b9124d907c805/reliability.png": "6ecbdf156f2ca4575ae49ec2147cdd03605c519e1c312cd2ca3f73faba5026ee",
+    "67bd7654d37c4878941b9124d907c805/risk.csv": "d1dd84ad5fcfb452f3fdc9505aab0d135c540d36f55dbeff9b021794ff196032"
+  }
+}
