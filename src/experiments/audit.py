@@ -5,7 +5,7 @@ import torch
 from src.data.archive import digest
 from src.data.split import VERSION
 from src.evaluation.selection import verify
-from src.mlops import REGISTERED, URI, read, write
+from src.mlops import REGISTERED, RESULTS, URI, read, write
 from src.utils.paths import ROOT, OUTPUTS
 from . import OUT
 
@@ -20,6 +20,15 @@ def snapshot():
             raise ValueError(role)
         versions[role] = [version.version, selection[role]]
     runs = []
+    comparisons = list((RESULTS/"random").glob("*/summary.json"))
+    if len(comparisons) != 9:
+        raise ValueError("Incomplete random split comparison")
+    for path in comparisons:
+        record = read(path)
+        comparison = client.get_run(record["run_id"])
+        if (comparison.info.status != "FINISHED" or comparison.data.params["kind"] != "random"
+                or comparison.data.metrics["best_val_macro_f1"] != record["best_val_macro_f1"]):
+            raise ValueError(path)
     for row in selection["runs"]:
         run = client.get_run(row["run_id"])
         if (run.info.status != "FINISHED" or

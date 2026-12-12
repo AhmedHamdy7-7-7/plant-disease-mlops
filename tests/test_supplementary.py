@@ -8,11 +8,11 @@ import yaml
 from PIL import Image
 
 from src.data.archive import digest
-from src.data.split import VERSION
+from src.data.split import VERSION, read_partition
 from src.experiments import OUT
 from src.experiments.ablation import intervention, reference
 from src.experiments.calibration import aligned, held_out, reliability, scaled
-from src.experiments.common import completed, folder, protocol
+from src.experiments.common import completed, folder, protocol, scores
 from src.experiments.inference import perturb
 from src.experiments.report import aggregate, differences
 from src.mlops import FREEZE, read, verified_lock, write
@@ -133,3 +133,33 @@ def test_dispersion_and_pairing():
     assert "score_sd" not in aggregate(df.iloc[:1], "arm")
     assert aggregate(df, "arm").score_sd.iloc[0] == pytest.approx(np.sqrt(2))
     assert differences(pd.DataFrame({"arm": ["imagenet", "random"], "seed": [42, 123]})).empty
+
+
+@pytest.mark.parametrize("role", ["champion", "challenger"])
+def test_every_saved_condition_against_rows(role):
+    rows = read_partition("validation")
+    base = OUT/"robustness"/role
+    summary = read(base/"summary.json")
+    frames = pd.read_csv(base/summary["run_id"]/"predictions.csv.gz", float_precision="round_trip")
+    assert len(frames) == len(rows)*25
+    assert summary["spec"]["reference_run_id"] == read(FREEZE)[role]
+    groups = frames.groupby(["kind", "level"])
+    assert len(groups) == len(summary["conditions"]) == 25
+    clean = groups.get_group(("clean", 0))
+    for item in summary["conditions"]:
+        frame = groups.get_group((item["kind"], item["level"]))
+        p = aligned(rows, frame)
+        assert p.max(1).mean() == pytest.approx(item["confidence"])
+        assert (clean.pred.to_numpy() != frame.pred.to_numpy()).mean() == pytest.approx(item["flip_rate"])
+        for k, v in scores(rows.target, frame.pred).items():
+            assert v == pytest.approx(item[k])
+
+
+def test_saved_calibration_recomputed():
+    cal = read(OUT/"calibration/champion/summary.json")
+    src = OUT/"robustness/champion"/cal["spec"]["source_run"]/"clean.csv"
+    rows = read_partition("validation")
+    p = aligned(rows, pd.read_csv(src, float_precision="round_trip"))
+    metrics, _, _, cuts = reliability(rows.target, p, protocol()["bins"], protocol()["thresholds"])
+    assert metrics == pytest.approx(cal["metrics"])
+    assert cuts == cal["thresholds"]
