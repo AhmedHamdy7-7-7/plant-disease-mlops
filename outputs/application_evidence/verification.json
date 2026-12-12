@@ -1,0 +1,151 @@
+{
+  "validation_row": 0,
+  "torch": "2.12.1+cu126",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "protected_files_matched": 292,
+  "aliases": {
+    "champion": [
+      "1",
+      "66408a1fd1544946a21867f95bb9ed46"
+    ],
+    "challenger": [
+      "2",
+      "97566557a1374ec2bbc3ab74b9f50f1a"
+    ]
+  },
+  "auto_test": "Intentionally unreachable tracking endpoint",
+  "results": [
+    {
+      "role": "champion",
+      "requested": "registry",
+      "source": "MLflow \u00b7 @champion \u00b7 v1",
+      "device": "cpu",
+      "run_id": "66408a1fd1544946a21867f95bb9ed46",
+      "probabilities": [
+        0.9801769256591797,
+        0.014330681413412094,
+        0.005492351017892361
+      ],
+      "forward_ms": 23.09970000078465,
+      "gradcam_shape": [
+        224,
+        224
+      ],
+      "gradcam_range": [
+        0.0,
+        1.0
+      ],
+      "label": "Early blight"
+    },
+    {
+      "role": "champion",
+      "requested": "auto",
+      "source": "Checkpoint \u00b7 66408a1fd1544946a21867f95bb9ed46.pt",
+      "device": "cpu",
+      "run_id": "66408a1fd1544946a21867f95bb9ed46",
+      "probabilities": [
+        0.9801769256591797,
+        0.014330681413412094,
+        0.005492351017892361
+      ],
+      "forward_ms": 20.005999999739288,
+      "gradcam_shape": [
+        224,
+        224
+      ],
+      "gradcam_range": [
+        0.0,
+        1.0
+      ],
+      "label": "Early blight"
+    },
+    {
+      "role": "champion",
+      "requested": "checkpoint",
+      "source": "Checkpoint \u00b7 66408a1fd1544946a21867f95bb9ed46.pt",
+      "device": "cuda",
+      "run_id": "66408a1fd1544946a21867f95bb9ed46",
+      "probabilities": [
+        0.9801343083381653,
+        0.014353185892105103,
+        0.005512503441423178
+      ],
+      "forward_ms": 244.08440000024711,
+      "gradcam_shape": [
+        224,
+        224
+      ],
+      "gradcam_range": [
+        0.0,
+        1.0
+      ],
+      "label": "Early blight"
+    },
+    {
+      "role": "challenger",
+      "requested": "registry",
+      "source": "MLflow \u00b7 @challenger \u00b7 v2",
+      "device": "cpu",
+      "run_id": "97566557a1374ec2bbc3ab74b9f50f1a",
+      "probabilities": [
+        0.9972829818725586,
+        0.002360847545787692,
+        0.00035613670479506254
+      ],
+      "forward_ms": 12.79640000029758,
+      "gradcam_shape": [
+        224,
+        224
+      ],
+      "gradcam_range": [
+        0.0,
+        1.0
+      ],
+      "label": "Early blight"
+    },
+    {
+      "role": "challenger",
+      "requested": "auto",
+      "source": "Checkpoint \u00b7 97566557a1374ec2bbc3ab74b9f50f1a.pt",
+      "device": "cpu",
+      "run_id": "97566557a1374ec2bbc3ab74b9f50f1a",
+      "probabilities": [
+        0.9972829818725586,
+        0.002360847545787692,
+        0.00035613670479506254
+      ],
+      "forward_ms": 15.410499999234162,
+      "gradcam_shape": [
+        224,
+        224
+      ],
+      "gradcam_range": [
+        0.0,
+        1.0
+      ],
+      "label": "Early blight"
+    },
+    {
+      "role": "challenger",
+      "requested": "checkpoint",
+      "source": "Checkpoint \u00b7 97566557a1374ec2bbc3ab74b9f50f1a.pt",
+      "device": "cuda",
+      "run_id": "97566557a1374ec2bbc3ab74b9f50f1a",
+      "probabilities": [
+        0.9972615242004395,
+        0.002381939673796296,
+        0.0003565106599126011
+      ],
+      "forward_ms": 28.35010000035254,
+      "gradcam_shape": [
+        224,
+        224
+      ],
+      "gradcam_range": [
+        0.0,
+        1.0
+      ],
+      "label": "Early blight"
+    }
+  ]
+}

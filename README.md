@@ -2,7 +2,7 @@
 
 **New Giza University · Selected Topics · Phase 2**  
 Ahmed Hamdy (202302093) · Yasin Abdallah (202302084)  
-Submission deadline — December 13, 2026
+Submission deadline — December 12, 2026 at 11:59 PM Cairo time
 
 Phase 1 proposed the full 38-class PlantVillage benchmark. Phase 2 uses the instructor-approved, three-class potato subset from [Kaggle](https://www.kaggle.com/datasets/emmarex/plantdisease). The revised review is preserved in references.
 
@@ -11,6 +11,19 @@ Phase 1 proposed the full 38-class PlantVillage benchmark. Phase 2 uses the inst
 We compare a lightweight CNN, MobileNetV2 and EfficientNetV2-B0 on the same potato partitions. The study asks how grouping affects estimates, whether transfer helps, where models look and whether performance carries to field photographs.
 
 [Scope](docs/PROJECT_SPEC.md) · [Protocol](docs/EXPERIMENT_PLAN.md) · [Assessment checklist](docs/REQUIREMENTS_TRACEABILITY.md) · [Data card](docs/DATA_CARD.md) · [Provisional model card](docs/MODEL_CARD.md) · [Development log](docs/DEVELOPMENT_LOG.md)
+
+## PotatoVision AI
+
+Explore both frozen classifiers, compare class-specific Grad-CAM maps and review the saved study results. This local academic prototype accepts potato leaf photographs. Its three-class confidence scores cannot guarantee field accuracy.
+
+From the project root with the existing Python environment and a verified checkpoint or the original registry available, run
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-app.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+Open [PotatoVision AI](http://127.0.0.1:8501). See the [application guide](docs/APPLICATION_GUIDE.md) for portable weights, setup on a fresh machine, a demonstration sequence and limitations. [Rendered comparison](outputs/application_evidence/02_comparison.png)
 
 ## Verified data
 
