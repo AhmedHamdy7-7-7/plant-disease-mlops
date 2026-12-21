@@ -48,3 +48,11 @@ mlartifacts/
 .mlflow*/
 *.db*
 *.sqlite*
+/outputs/v2/
+/data/v2/
+*.crdownload
+*.part
+*.pending
+*.resume
+token.json
+.env

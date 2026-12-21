@@ -10,27 +10,64 @@ from src.models import TARGET
 from .inference import prepare
 
 
+METHODS = ("Grad-CAM", "Grad-CAM++", "LayerCAM", "HiResCAM")
+MOBILE_LAYERS = {"features.18.0": 7, "features.14.conv.0.0": 14, "features.7.conv.0.0": 28}
+
+
 def gradcam(image, provider, target):
+    cam, native, constant = explain(image, provider, target)
+    if constant:
+        raise ValueError("No spatially varying positive evidence for this class.")
+    return cam
+
+
+def relevance(a, g, method):
+    if method == "Grad-CAM":
+        weights = g.mean((2, 3), keepdim=True)
+    elif method == "Grad-CAM++":
+        # First-gradient power approximation for a piecewise linear score.
+        sq = g.square()
+        denom = 2 * sq + a.sum((2, 3), keepdim=True) * sq * g
+        # Signed pre-BN activations can give negative denominators. A positive
+        # epsilon alone creates a pole near -epsilon and amplifies roundoff.
+        eps = torch.copysign(torch.full_like(denom, 1e-6), denom)
+        alpha = sq / (denom + eps)
+        weights = (alpha * g.relu()).sum((2, 3), keepdim=True)
+    elif method == "LayerCAM":
+        weights = g.relu()
+    elif method == "HiResCAM":
+        weights = g
+    else:
+        raise ValueError("Unknown CAM method")
+    return (weights * a).sum(1, keepdim=True).relu()
+
+
+def explain(image, provider, target, method="Grad-CAM", layer_name=None):
     if target not in range(3):
         raise ValueError("Unknown class")
     model = provider.model
     with provider.lock, torch.enable_grad():
         model.eval()
         x = prepare(image, provider).requires_grad_(True)
-        layer = model.get_submodule(TARGET[provider.profile])
+        name = layer_name or TARGET[provider.profile]
+        if name != TARGET[provider.profile] and not (provider.profile == "mobilenetv2" and name in MOBILE_LAYERS):
+            raise ValueError("Incompatible layer")
+        layer = model.get_submodule(name)
         features = []
         hook = layer.register_forward_hook(lambda module, inputs, output: features.append(output))
         try:
             logits = model(x)
             activation, = features
             grad, = torch.autograd.grad(logits[0, target], activation)
-            weights = grad.mean((2, 3), keepdim=True)
-            cam = (weights*activation.detach()).sum(1, keepdim=True).relu()
-            cam = interpolate(cam, size=x.shape[-2:], mode="bilinear", align_corners=False)[0, 0]
+            native = relevance(activation.detach(), grad, method)
+            cam = interpolate(native, size=x.shape[-2:], mode="bilinear", align_corners=False)[0, 0]
             span = cam.max()-cam.min()
-            if not torch.isfinite(cam).all() or span <= 1e-10:
-                raise ValueError("No spatially varying positive evidence for this class.")
-            return ((cam-cam.min())/span).cpu().numpy()
+            if not torch.isfinite(cam).all() or not torch.isfinite(logits).all():
+                raise ValueError("Nonfinite attribution")
+            raw = native[0, 0]
+            if span <= 1e-10:
+                return np.zeros((224, 224), np.float32), np.zeros(tuple(raw.shape), np.float32), True
+            return ((cam-cam.min())/span).cpu().numpy(), ((raw-raw.min())/(raw.max()-raw.min())).cpu().numpy(), False
         finally:
             hook.remove()
 

@@ -16,7 +16,13 @@ from src.mlops import FREEZE, REGISTERED, URI
 from src.mlops.registry import load_alias, representative
 from src.models import build_model, counts, load_checkpoint, TARGET
 from src.utils.paths import ROOT
-from . import PROFILES
+from . import PROFILES, FIELD_PROFILES
+import json
+
+FIELD = ROOT / "outputs/v2"
+FINAL = FIELD / "results/final_evaluation/20261221T015214_042057Z"
+PINS = {"mobilenetv2": "90b5542820a17adf67028211ac63dc09c4eb057bd0ceda675cebb7ba7e2b732b",
+        "efficientnetv2": "7978ad40103c55fff6ac40d132af8d96c87a91734ed7c5545911fb4fadfddeec"}
 
 _REGISTRY_LOCK = RLock()
 TRACKING = os.getenv("MLFLOW_TRACKING_URI") or URI
@@ -40,6 +46,18 @@ class Predictor:
 
 
 def selection(role):
+    if role in FIELD_PROFILES:
+        name = FIELD_PROFILES[role]
+        folder = FINAL / "handover" / name
+        cfg = json.loads((folder / "config.json").read_text())
+        records = json.loads((FIELD / "stage6/registry.json").read_text())
+        row = next(r for r in records if r["alias"] == role)
+        if (row["profile"] != name or row["checkpoint_sha256"] != PINS[name]
+                or cfg["classes"] != ["early_blight", "late_blight", "healthy"]
+                or cfg["transforms"]["evaluation"] != str(preprocessing(name, False))):
+            raise ValueError("Field model identity mismatch")
+        return dict(row, checkpoint=folder / "model.pt", run_id=row["primary_run_id"],
+                    mapping=dict(zip(cfg["classes"], range(3))))
     if role not in PROFILES:
         raise ValueError("Unknown model role")
     frozen = checked_json(FREEZE)
@@ -69,7 +87,7 @@ def registry(role, row, uri):
                     or meta["checkpoint_sha256"] != row["checkpoint_sha256"]
                     or meta["preprocessing"] != str(preprocessing(row["profile"], False))):
                 raise ValueError("Alias metadata mismatch")
-            exported = load_alias(role)
+            exported = mlflow.pytorch.load_model(address) if role in FIELD_PROFILES else load_alias(role)
             if client.get_model_version_by_alias(REGISTERED, role).version != version.version:
                 raise ValueError("Alias changed while loading")
         finally:
@@ -92,6 +110,10 @@ def portable(role, row, override):
     for path in paths:
         if path.is_file() and digest(path) == row["checkpoint_sha256"]:
             saved = torch.load(path, map_location="cpu", weights_only=True)
+            if role in FIELD_PROFILES:
+                model = build_model(row["profile"])
+                model.load_state_dict(saved, strict=True)
+                return model, f"Checkpoint · {row['profile']} · epoch {row['epoch']}"
             if saved["profile"] != row["profile"] or saved["run_id"] != row["run_id"]:
                 raise ValueError("Wrong training run")
             return load_checkpoint(path), f"Checkpoint · {path.name}"
@@ -99,13 +121,15 @@ def portable(role, row, override):
 
 
 def provide(role, device="cpu", mode="auto", uri=None, override=None):
-    if mode not in ("auto", "checkpoint", "registry") or role not in PROFILES:
+    if mode not in ("auto", "checkpoint", "registry") or role not in (PROFILES | FIELD_PROFILES):
         raise ValueError("Invalid source or alias")
     if device not in ("cpu", "cuda") or (device == "cuda" and not torch.cuda.is_available()):
         raise ModelUnavailable("CUDA is unavailable. Select CPU.")
     try:
         row = selection(role)
     except (OSError, ValueError, KeyError, StopIteration) as err:
+        if role in FIELD_PROFILES:
+            raise ModelUnavailable("Check the Stage 6 registry record and V2 handover configuration.") from err
         raise ModelUnavailable("Restore outputs/results/selection.json and selection.sha256.") from err
     notice = ""
     if mode != "checkpoint":
@@ -123,7 +147,7 @@ def provide(role, device="cpu", mode="auto", uri=None, override=None):
                 f"No verified {role} model. Set POTATOVISION_{role.upper()} to the original "
                 f"{row['run_id']}.pt or connect the project MLflow server.") from err
     n = counts(model)["parameters"]
-    if n != row["parameters"]:
+    if n != row.get("parameters", n):
         raise ModelUnavailable("Parameter count differs from the frozen record.")
     return Predictor(model.eval().requires_grad_(False).to(device), role, row["profile"],
                      device, source, row["run_id"], n, notice)

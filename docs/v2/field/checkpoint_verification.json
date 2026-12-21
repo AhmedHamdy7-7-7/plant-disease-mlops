@@ -1,0 +1,44 @@
+{
+  "v1_baseline": {
+    "after": "cc1fbf508590d04d79566480adcadd1954592dd8208e823cd226aefbd466b09c",
+    "before": "cc1fbf508590d04d79566480adcadd1954592dd8208e823cd226aefbd466b09c",
+    "state_after": "97a8d1dcab7a163cef055fa6eabca08206163c509e03c6c0e41739ce5fa19769",
+    "state_before": "97a8d1dcab7a163cef055fa6eabca08206163c509e03c6c0e41739ce5fa19769",
+    "strict_load": true
+  },
+  "v1_efficientnetv2": {
+    "after": "184e558f13745805dc46b7666182c39a6a31505db8b34dd2e3d6268b1e8c1f78",
+    "before": "184e558f13745805dc46b7666182c39a6a31505db8b34dd2e3d6268b1e8c1f78",
+    "state_after": "6f3f591c6448e39a2446989edbd50d85e337fe2080fa6d34f4bdf12e94ce3288",
+    "state_before": "6f3f591c6448e39a2446989edbd50d85e337fe2080fa6d34f4bdf12e94ce3288",
+    "strict_load": true
+  },
+  "v1_mobilenetv2": {
+    "after": "2da34a9b1d0f2e2806743cd041b0211ce79d6112a0d04e6962feb77c101d602d",
+    "before": "2da34a9b1d0f2e2806743cd041b0211ce79d6112a0d04e6962feb77c101d602d",
+    "state_after": "13642df762cd775dbbe8c7923ac0d1b390496ab8f68f8599abd9d3c593a7a6a0",
+    "state_before": "13642df762cd775dbbe8c7923ac0d1b390496ab8f68f8599abd9d3c593a7a6a0",
+    "strict_load": true
+  },
+  "v2_baseline": {
+    "after": "7ad0ca281077f697be4795b6fbc54ba5ddafbd1cbb70993c97212a439a5f62ae",
+    "before": "7ad0ca281077f697be4795b6fbc54ba5ddafbd1cbb70993c97212a439a5f62ae",
+    "state_after": "404d4a01d12c910f196e431adaab3fc1a81048c16a3c93b46fbeba4cba30242c",
+    "state_before": "404d4a01d12c910f196e431adaab3fc1a81048c16a3c93b46fbeba4cba30242c",
+    "strict_load": true
+  },
+  "v2_efficientnetv2": {
+    "after": "7978ad40103c55fff6ac40d132af8d96c87a91734ed7c5545911fb4fadfddeec",
+    "before": "7978ad40103c55fff6ac40d132af8d96c87a91734ed7c5545911fb4fadfddeec",
+    "state_after": "10ea9c7ba44dc1cbc3b39819cca84f37e28a743a4f4ed3429a0adc927bcfea0e",
+    "state_before": "10ea9c7ba44dc1cbc3b39819cca84f37e28a743a4f4ed3429a0adc927bcfea0e",
+    "strict_load": true
+  },
+  "v2_mobilenetv2": {
+    "after": "90b5542820a17adf67028211ac63dc09c4eb057bd0ceda675cebb7ba7e2b732b",
+    "before": "90b5542820a17adf67028211ac63dc09c4eb057bd0ceda675cebb7ba7e2b732b",
+    "state_after": "16cfccb6d588b5e29160d124862397be054943c4db8889a9fc1f6b150e66f1a0",
+    "state_before": "16cfccb6d588b5e29160d124862397be054943c4db8889a9fc1f6b150e66f1a0",
+    "strict_load": true
+  }
+}

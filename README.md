@@ -1,4 +1,75 @@
-# Leakage-aware potato leaf classification
+# PotatoVision AI · Potato leaf classification under domain shift
+
+**New Giza University · Selected Topics · Phase 2 field revision**
+
+[Field evidence](docs/v2/HANDOVER.md) · [Verified metrics](docs/v2/verified_metrics.json) · [Explanation comparison](docs/v2/cam/report.md) · [MLflow runs](docs/v2/tracking/all_runs.csv) · [Original submission](https://github.com/AhmedHamdy7-7-7/plant-disease-mlops/tree/adc833a6d5ac6ab7c80d791668a9c6c0480aa718)
+
+A model can score well on isolated leaves and struggle in field photographs. Instructor feedback about overfitting prompted us to freeze the PlantVillage models, measure the shift, and train a separate set of field models. The task has three classes in a fixed order — early blight, late blight and healthy.
+
+> **Interpretation.** V2 MobileNetV2 classified 1,221 of 1,224 locked field images correctly. All 26 cross-partition similarity flags await human review. Related views could inflate performance and affect validation-based selection. These data cannot establish specimen independence or performance on unseen farms. This is a research demonstration.
+
+![PotatoVision attribution controls](docs/v2/cam/leaf.png)
+
+## Four evaluation questions
+
+| Evaluation | Population | MobileNetV2 accuracy | Macro-F1 |
+|---|---|---:|---:|
+| V1 PlantVillage, mean across three seeds | 323 controlled test images | 98.76% | 97.94% |
+| Frozen V1 on field validation, Stage 2 | 1,224 field images | 78.59% | 77.01% |
+| Frozen V1 on locked field test | 1,224 field images | 79.66% | 78.89% |
+| V2 on the same locked field test | 1,224 field images | 99.75% | 99.75% |
+| Exploratory V2 post-hoc analysis | 1,195 retained images | 99.75% | 99.75% |
+
+### Field results by architecture
+
+| Model | V1 locked accuracy / F1 | V2 locked accuracy / F1 | V2 retained accuracy / F1 |
+|---|---:|---:|---:|
+| Custom CNN | 38.15 / 26.22 | 94.85 / 94.82 | 94.73 / 94.73 |
+| MobileNetV2 | 79.66 / 78.89 | 99.75 / 99.75 | 99.75 / 99.75 |
+| EfficientNetV2-B0 | 79.98 / 79.85 | 99.75 / 99.75 | 99.75 / 99.75 |
+
+Values are percentages and F1 is macro-averaged. [Frozen validation](docs/v2/field/frozen_validation.csv), [FP32 evaluation](docs/v2/field/all_metrics.csv), [per-class scores](docs/v2/field/per_class.csv), [paired intervals](docs/v2/field/paired_bootstrap.csv) and [sensitivity](docs/v2/field/sensitivity.csv) document the separate protocols. The model choice preceded test scoring.
+
+## Data, grouping and training
+
+V1 used 2,152 controlled [PlantVillage images](https://www.kaggle.com/datasets/emmarex/plantdisease). V2 uses smartphone photographs from Mbeya, Tanzania, by H. Laizer and N. Mduma, [Zenodo 8286529](https://doi.org/10.5281/zenodo.8286529), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Published field figures show selected images resized, annotated and overlaid with model attributions.
+
+- Dispersed ZIP windows used HTTP byte ranges, entry CRCs and SHA-256. The 40% cumulative payload ceiling applies per source archive. No whole-source checksum verification is claimed. Stage 1B expanded the original seed-42 candidate coverage with seed 4217.
+- The audit combined file and decoded-pixel hashes, perceptual hashes, bounded retrieval, ORB/RANSAC and connected components. Reliable specimen and farm identifiers were unavailable. The [frozen membership](docs/v2/field/split.csv) has 2,718 per class, with 1,902 training, 408 validation and 408 test per class. Totals are 5,706 / 1,224 / 1,224. Known groups and exact hashes do not cross partitions.
+- The scratch CNN and two ImageNet transfer models used seed 42, 224×224 inputs, batch 32, AdamW, weight decay 0.001, dropout 0.30, label smoothing 0.05 and training-only augmentation. Transfer training opened the backbone after three head epochs. Selection used maximum validation macro-F1, earliest tie, patience four and a 20-epoch cap. The balanced data used uniform shuffle.
+- Selected epochs were 3, 19 and 8 respectively. MobileNetV2's clean training minus logged validation F1 gap was 0.45 percentage points. [Curves](docs/v2/field/learning_curves.png) and [gaps](docs/v2/field/gaps.csv) help assess overfitting. A single seed and shared acquisition conditions limit interpretation. There is no causal estimate for the regularization bundle.
+
+## Residual similarity, calibration and explainability
+
+Joining all 26 flagged relationships to existing groups before reading prediction correctness excluded 29 healthy test images in eight connected components touching development. All six models used the same 266 retained components. The unchanged rounded champion result cannot repair possible train–validation leakage. [Human review](docs/v2/field/human_review.csv) is pending for every pair.
+
+Champion locked ECE was 0.0372 and multiclass Brier score was 0.0101. Reducing validation images to 48 pixels before resizing cut macro-F1 to 62.27%. [Robustness](docs/v2/field/validation_stress.png) is a synthetic stress check.
+
+The [global maps](docs/v2/stage5/test_cam/global.png) average 1,221 correct cases. Local explanations default to standard Grad-CAM at `features.18.0`. The 7×7 grid explains broad regions. Three grids and four methods gave 360 matched observations on 30 balanced validation images from 27 groups. Standard Grad-CAM achieved 0.599 deletion and 0.834 insertion AUC versus 0.689 and 0.687 for random masking. Its flip and brightness correlations were 0.724 and 0.965, and similarity to a randomized clone was −0.030. All 30 original maps matched Stage 5 exactly. No original maps were constant.
+
+[Method results](docs/v2/cam/summary.csv) include least-first masking and CPU/CUDA latency. [Examples](docs/v2/cam/figures/early_blight.png) and [unstable cases](docs/v2/cam/figures/flip_sensitive.png) illustrate why finer grids need caution. No significance or lesion segmentation claims are supported.
+
+## Run the revision
+
+Follow the Windows environment instructions below or use Python 3.11 with matching PyTorch and torchvision wheels, `requirements.txt` and `requirements-app.txt`. See the [artifact placement and independent reproduction guide](docs/v2/HANDOVER.md). A checkout contains tables and code. Bring matching weights and evidence separately for inference.
+
+```powershell
+.\scripts\tracking.ps1 start
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+Open [MLflow](http://127.0.0.1:5000) and [Streamlit](http://127.0.0.1:8501). The [comparison page](docs/v2/cam/compare.png) shares target layers across matching architectures and offers Grad-CAM, Grad-CAM++, LayerCAM, HiResCAM, native grids and opacity controls. CPU and CUDA use native PyTorch. Generic GPU pyfunc serving remains unverified.
+
+The store has 54 V1 runs plus 27 V2 runs across nine V2 experiments. [Registry](docs/v2/tracking/stage6/registry.png) versions 1 and 2 retain their V1 aliases. Version 3 is MobileNetV2 @v2_champion and version 4 is EfficientNetV2-B0 @v2_challenger. [Stage 6.1 run](docs/v2/tracking/run.png) · [Experiment](docs/v2/tracking/experiment.png).
+
+Ahmed Hamdy (202302093) led V1 data, modeling, evaluation, tracking and application work and implemented V2. Yasin Abdallah (202302084) led V1 explainability, associated figures and report updates. Both contributed to V1 framing, literature review and interpretation.
+
+---
+
+# Original V1 documentation
+
+The following sections retain the historical PlantVillage scope, dates, model roles and reproduction instructions. The revision above supersedes the original app defaults.
+
 
 **New Giza University · Selected Topics · Phase 2**  
 Ahmed Hamdy (202302093) · Yasin Abdallah (202302084)  

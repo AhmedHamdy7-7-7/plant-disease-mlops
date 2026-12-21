@@ -1,15 +1,18 @@
 """Session-local image selection with shared, synchronized read-only models."""
 import streamlit as st
 import torch
+from time import perf_counter
+from PIL import Image
+from matplotlib import colormaps
 
 from src.data import RAW
 from src.data.split import read_partition
 from src.experiments.common import protocol
 from src.experiments.inference import perturb
 from src.models import TARGET
-from . import LABELS, NAMES, PROFILES
+from . import LABELS, NAMES, PROFILES, FIELD_PROFILES
 from .components import heading, kicker, note, summary
-from .explanations import gradcam, panels
+from .explanations import explain, panels, METHODS, MOBILE_LAYERS
 from .image_validation import decode
 from .inference import agree, predict
 from .model_provider import ModelUnavailable, provide
@@ -71,12 +74,15 @@ def choose(compare):
         source = st.selectbox("Image source", list(choices), key="source_menu", on_change=remember_source)
     with model:
         if compare:
-            st.caption("Models")
-            st.markdown("**EfficientNetV2-B0**  +  **MobileNetV2**")
-            roles = list(PROFILES)
+            pairs = {"MobileNetV2 · V1 vs V2": ("challenger", "v2_champion"),
+                     "EfficientNetV2-B0 · V1 vs V2": ("champion", "v2_challenger"),
+                     "V2 · Champion vs challenger": tuple(FIELD_PROFILES),
+                     "V1 · Champion vs challenger": tuple(PROFILES)}
+            roles = pairs[st.selectbox("Models", list(pairs))]
         else:
-            role = st.selectbox("Classification model", list(PROFILES), key="role",
-                                format_func=lambda r: f"{r.title()} · {NAMES[PROFILES[r]]}")
+            profiles = FIELD_PROFILES | PROFILES
+            role = st.selectbox("Classification model", list(profiles), key="role",
+                                format_func=lambda r: f"{version(r)} · {NAMES[profiles[r]]}")
             roles = [role]
     if error_message:
         st.warning("Upload rejected. Showing the previously selected image. "+error_message)
@@ -88,11 +94,15 @@ def choose(compare):
         st.stop()
 
 
+def version(role):
+    return ("V2 " if role in FIELD_PROFILES else "V1 ") + role.split("_")[-1].title()
+
+
 def run_models(image, roles):
     outputs = []
     for role in roles:
         try:
-            with st.spinner(f"Running {NAMES[PROFILES[role]]}…"):
+            with st.spinner(f"Running {version(role)}…"):
                 model = provider(role, st.session_state.device, st.session_state.mode)
                 outputs.append((model, predict(image, model)))
         except ModelUnavailable as err:
@@ -104,19 +114,30 @@ def run_models(image, roles):
     return outputs
 
 
-def explanation(image, model, prediction, target, alpha):
+def explanation(image, model, prediction, target, alpha, method, layer, show_native):
     index = prediction.index if target == "Predicted class" else LABELS.index(target)
+    layer = layer or TARGET[model.profile]
     try:
-        cam = gradcam(image, model, index)
+        start = perf_counter()
+        cam, native, constant = explain(image, model, index, method, layer)
+        elapsed = (perf_counter()-start)*1000
+        h, w = native.shape
+        st.caption(f"{method} · {LABELS[index]} · {layer} · {w} × {h} native · {elapsed:.1f} ms")
+        if constant:
+            st.warning("Constant map for this target. No spatial information to display.")
+            return
         views = panels(image, model.profile, cam, alpha)
     except (ValueError, RuntimeError):
-        st.warning("No usable positive Grad-CAM map for this target. Try another class or image.")
+        st.warning("Attribution unavailable for this target. Check the layer and device.")
         return
-    for col, view, title in zip(st.columns(3), views, ("Model input", "Grad-CAM", "Overlay")):
+    for col, view, title in zip(st.columns(3), views, ("Model input", method, "Overlay")):
         with col:
             st.html(f'<div class="caption">{title}</div>')
             st.image(view, width="stretch", output_format="PNG")
-    st.caption(f"Target · {LABELS[index]}   /   Layer · {TARGET[model.profile]}   /   224 × 224 pixels")
+    if show_native:
+        grid = Image.fromarray(colormaps["inferno"](native, bytes=True)[:, :, :3])
+        st.image(grid.resize((224, 224), Image.Resampling.NEAREST), width=224,
+                 caption=f"Native grid · {w} × {h} · nearest-neighbor display", output_format="PNG")
 
 
 def analyze(compare=False):
@@ -132,7 +153,7 @@ def analyze(compare=False):
              " Comparing predictions cannot establish correctness. Confidence is model-specific.")
         for col, (model, result) in zip(st.columns(2), outputs):
             with col, st.container(key="card_"+model.role):
-                kicker(model.role)
+                kicker(version(model.role))
                 summary(model, result)
     else:
         with st.container(key="card_analysis"):
@@ -148,13 +169,23 @@ def analyze(compare=False):
         title.subheader("Visual explanation")
         target = target_col.selectbox("Explain class", ["Predicted class", *LABELS])
         alpha = opacity.slider("Overlay opacity", 0, 100, 50, format="%d%%")/100
+        method_col, layer_col, grid_col = st.columns([1, 1.45, 1], vertical_alignment="bottom")
+        method = method_col.selectbox("Explanation method", METHODS)
+        mobile = all(p.profile == "mobilenetv2" for p, _ in outputs)
+        layer = layer_col.selectbox("Target layer", list(MOBILE_LAYERS) if mobile else [None],
+            format_func=lambda key: f"{key} · {MOBILE_LAYERS[key]} × {MOBILE_LAYERS[key]}" if key else "Final convolution per model",
+            disabled=not mobile)
+        show_native = grid_col.toggle("Show native grid")
+        if compare and target == "Predicted class":
+            st.caption("Each model explains its own prediction. Select a class to compare the same target.")
         for col, (model, result) in zip(st.columns(len(outputs)), outputs):
             with col:
                 if compare:
-                    kicker(NAMES[model.profile])
-                explanation(image, model, result, target, alpha)
-        st.caption("Brighter areas contributed more positive evidence to this class. Grad-CAM cannot "
-                   "establish causation or confirm lesion locations. Latency measures the forward pass only.")
+                    kicker(version(model.role) + " · " + NAMES[model.profile])
+                explanation(image, model, result, target, alpha, method, layer, show_native)
+        st.caption("Brighter areas indicate greater positive model relevance within each map. "
+                   "They do not confirm disease lesion boundaries. Finer grids can highlight texture or background. "
+                   "Explanation time includes preprocessing and gradients.")
     if not compare:
         demonstration(image, outputs[0][0])
 

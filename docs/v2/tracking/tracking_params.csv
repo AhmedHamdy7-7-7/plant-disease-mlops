@@ -1,0 +1,484 @@
+key,value,run_uuid
+shapes,"{'features.7.conv.0.0': [192, 28, 28], 'features.14.conv.0.0': [576, 14, 14], 'features.18.0': [1280, 7, 7]}",00d52490c0ba4c618c76314526b12f78
+gpu,NVIDIA GeForce RTX 3050 Laptop GPU,00d52490c0ba4c618c76314526b12f78
+torch,2.12.1+cu126,00d52490c0ba4c618c76314526b12f78
+seed,42,00d52490c0ba4c618c76314526b12f78
+checkpoint,90b5542820a17adf67028211ac63dc09c4eb057bd0ceda675cebb7ba7e2b732b,00d52490c0ba4c618c76314526b12f78
+lock,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,00d52490c0ba4c618c76314526b12f78
+archived_notebook,8ea97f7e7918a10326f2b591ff481822917e465b581d02dae4064a203248de9f,00d52490c0ba4c618c76314526b12f78
+exact_reference_maps,30,00d52490c0ba4c618c76314526b12f78
+state_logits_hooks,passed,00d52490c0ba4c618c76314526b12f78
+threads,4,00d52490c0ba4c618c76314526b12f78
+transform,"Compose(
+    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+)",00d52490c0ba4c618c76314526b12f78
+partition,validation,00d52490c0ba4c618c76314526b12f78
+per_class,10,00d52490c0ba4c618c76314526b12f78
+mask,"16px tiles, mean RGB, 11 fractions",00d52490c0ba4c618c76314526b12f78
+random_orders,5,00d52490c0ba4c618c76314526b12f78
+brightness,1.15,00d52490c0ba4c618c76314526b12f78
+randomized,head and features.18.0 clone,00d52490c0ba4c618c76314526b12f78
+target,original prediction logit,00d52490c0ba4c618c76314526b12f78
+normalization,"positive CAM, bilinear, min-max",00d52490c0ba4c618c76314526b12f78
+epsilon,signed 1e-6,00d52490c0ba4c618c76314526b12f78
+sample_sha,94dbefdc228e4ca5eb8cb587871045afa31379460d1ecfd8f0dbb6066ad8f9a3,00d52490c0ba4c618c76314526b12f78
+default,Grad-CAM features.18.0,00d52490c0ba4c618c76314526b12f78
+precision,"FP32, TF32 disabled",00d52490c0ba4c618c76314526b12f78
+opacity,0.5,00d52490c0ba4c618c76314526b12f78
+seed,42,13201a4e21fb4d2f8666c0265ce7b45f
+architecture,MobileNetV2,13201a4e21fb4d2f8666c0265ce7b45f
+sha256,90b5542820a17adf67028211ac63dc09c4eb057bd0ceda675cebb7ba7e2b732b,13201a4e21fb4d2f8666c0265ce7b45f
+role,champion,13201a4e21fb4d2f8666c0265ce7b45f
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+)",13201a4e21fb4d2f8666c0265ce7b45f
+run_id,field_v2_01/primary/mobilenetv2/seed_42,13201a4e21fb4d2f8666c0265ce7b45f
+epoch,19,13201a4e21fb4d2f8666c0265ce7b45f
+dataset,field_8286529_final_seed42,13201a4e21fb4d2f8666c0265ce7b45f
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,13201a4e21fb4d2f8666c0265ce7b45f
+source_paths,results\final_evaluation\20261221T015214_042057Z\evidence\v2_mobilenetv2_test\reliability.csv | results\final_evaluation\20261221T015214_042057Z\evidence\v2_mobilenetv2_test\risk_coverage.csv | results\final_evaluation\20261221T015214_042057Z\evidence\v2_mobilenetv2_test\confidence.csv | results\final_evaluation\20261221T015214_042057Z\evidence\v2_mobilenetv2_test\diagnostics.png,13201a4e21fb4d2f8666c0265ce7b45f
+primary_run_id,c12d19486ce5478db82236377c59506a,24282c35843144178b29f8b660e86bdd
+profile,mobilenetv2,24282c35843144178b29f8b660e86bdd
+architecture,MobileNetV2,24282c35843144178b29f8b660e86bdd
+checkpoint_sha256,90b5542820a17adf67028211ac63dc09c4eb057bd0ceda675cebb7ba7e2b732b,24282c35843144178b29f8b660e86bdd
+dataset,field_8286529_final_seed42,24282c35843144178b29f8b660e86bdd
+lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,24282c35843144178b29f8b660e86bdd
+seed,42,24282c35843144178b29f8b660e86bdd
+epoch,19,24282c35843144178b29f8b660e86bdd
+review,pending,24282c35843144178b29f8b660e86bdd
+limitations,"AI review suggests related views across splits. Human review pending. One region, one seed, no external V2 field evaluation. Research demo only.",24282c35843144178b29f8b660e86bdd
+protocol,validation macro F1 selection; locked field test; post-hoc sensitivity separate,24282c35843144178b29f8b660e86bdd
+alias,v2_champion,24282c35843144178b29f8b660e86bdd
+classes,"['early_blight', 'late_blight', 'healthy']",24282c35843144178b29f8b660e86bdd
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+)",24282c35843144178b29f8b660e86bdd
+seed,42,26ae30e28636474d8af320db41acb091
+architecture,MobileNetV2,26ae30e28636474d8af320db41acb091
+sha256,90b5542820a17adf67028211ac63dc09c4eb057bd0ceda675cebb7ba7e2b732b,26ae30e28636474d8af320db41acb091
+role,champion,26ae30e28636474d8af320db41acb091
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+)",26ae30e28636474d8af320db41acb091
+run_id,field_v2_01/primary/mobilenetv2/seed_42,26ae30e28636474d8af320db41acb091
+epoch,19,26ae30e28636474d8af320db41acb091
+dataset,field_8286529_final_seed42,26ae30e28636474d8af320db41acb091
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,26ae30e28636474d8af320db41acb091
+source_paths,results\final_evaluation\20261221T015214_042057Z\evidence\validation_stress.csv | results\final_evaluation\20261221T015214_042057Z\evidence\validation_stress.png | results\final_evaluation\20261221T015214_042057Z\evidence\mask_sample.csv,26ae30e28636474d8af320db41acb091
+seed,42,37819863b43c44e1bc3ef338937b7af2
+architecture,Custom CNN,37819863b43c44e1bc3ef338937b7af2
+sha256,7ad0ca281077f697be4795b6fbc54ba5ddafbd1cbb70993c97212a439a5f62ae,37819863b43c44e1bc3ef338937b7af2
+role,baseline,37819863b43c44e1bc3ef338937b7af2
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+)",37819863b43c44e1bc3ef338937b7af2
+run_id,field_v2_01/primary/baseline/seed_42,37819863b43c44e1bc3ef338937b7af2
+epoch,3,37819863b43c44e1bc3ef338937b7af2
+dataset,field_8286529_final_seed42,37819863b43c44e1bc3ef338937b7af2
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,37819863b43c44e1bc3ef338937b7af2
+source_paths,results\final_evaluation\20261221T015214_042057Z\evidence\v2_baseline_test | results\final_evaluation\20261221T015214_042057Z\evidence\v2_baseline_validation | results\final_evaluation\20261221T015214_042057Z\evidence\analysis.md | results\final_evaluation\20261221T015214_042057Z\evidence\paired_bootstrap.csv | results\final_evaluation\20261221T015214_042057Z\evidence\frozen_selection.json,37819863b43c44e1bc3ef338937b7af2
+backbone_lr,2e-05,455b750ef5084a7c87e6a532ca5cff32
+batch,32,455b750ef5084a7c87e6a532ca5cff32
+betas,"[0.9, 0.999]",455b750ef5084a7c87e6a532ca5cff32
+class_weights,None,455b750ef5084a7c87e6a532ca5cff32
+dropout,0.3,455b750ef5084a7c87e6a532ca5cff32
+epoch_seed,seed + epoch,455b750ef5084a7c87e6a532ca5cff32
+epochs,20,455b750ef5084a7c87e6a532ca5cff32
+eps,1e-08,455b750ef5084a7c87e6a532ca5cff32
+head_epochs,3,455b750ef5084a7c87e6a532ca5cff32
+head_lr,0.001,455b750ef5084a7c87e6a532ca5cff32
+hflip,0.5,455b750ef5084a7c87e6a532ca5cff32
+initialization_seed,42,455b750ef5084a7c87e6a532ca5cff32
+jitter,"[0.1, 0.1, 0.06]",455b750ef5084a7c87e6a532ca5cff32
+optimizer,AdamW,455b750ef5084a7c87e6a532ca5cff32
+patience,4,455b750ef5084a7c87e6a532ca5cff32
+precision,fp16 autocast + GradScaler,455b750ef5084a7c87e6a532ca5cff32
+rotation,10,455b750ef5084a7c87e6a532ca5cff32
+sampler,uniform shuffle,455b750ef5084a7c87e6a532ca5cff32
+scratch_lr,0.001,455b750ef5084a7c87e6a532ca5cff32
+selection,"max validation macro F1, earliest tie",455b750ef5084a7c87e6a532ca5cff32
+size,224,455b750ef5084a7c87e6a532ca5cff32
+smoothing,0.05,455b750ef5084a7c87e6a532ca5cff32
+tune_head_lr,0.0002,455b750ef5084a7c87e6a532ca5cff32
+weight_decay,0.001,455b750ef5084a7c87e6a532ca5cff32
+workers,2,455b750ef5084a7c87e6a532ca5cff32
+seed,42,455b750ef5084a7c87e6a532ca5cff32
+architecture,Custom CNN,455b750ef5084a7c87e6a532ca5cff32
+sha256,7ad0ca281077f697be4795b6fbc54ba5ddafbd1cbb70993c97212a439a5f62ae,455b750ef5084a7c87e6a532ca5cff32
+role,baseline,455b750ef5084a7c87e6a532ca5cff32
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+)",455b750ef5084a7c87e6a532ca5cff32
+run_id,field_v2_01/primary/baseline/seed_42,455b750ef5084a7c87e6a532ca5cff32
+epoch,3,455b750ef5084a7c87e6a532ca5cff32
+best_epoch,3,455b750ef5084a7c87e6a532ca5cff32
+stopped_early,True,455b750ef5084a7c87e6a532ca5cff32
+epochs_completed,7,455b750ef5084a7c87e6a532ca5cff32
+dataset,field_8286529_final_seed42,455b750ef5084a7c87e6a532ca5cff32
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,455b750ef5084a7c87e6a532ca5cff32
+source_paths,training\field_v2_01\primary\baseline\seed_42,455b750ef5084a7c87e6a532ca5cff32
+seed,42,49833d138f624d2c917696f0d7f0a4cb
+architecture,Custom CNN,49833d138f624d2c917696f0d7f0a4cb
+sha256,7ad0ca281077f697be4795b6fbc54ba5ddafbd1cbb70993c97212a439a5f62ae,49833d138f624d2c917696f0d7f0a4cb
+role,baseline,49833d138f624d2c917696f0d7f0a4cb
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+)",49833d138f624d2c917696f0d7f0a4cb
+run_id,field_v2_01/primary/baseline/seed_42,49833d138f624d2c917696f0d7f0a4cb
+epoch,3,49833d138f624d2c917696f0d7f0a4cb
+dataset,field_8286529_final_seed42,49833d138f624d2c917696f0d7f0a4cb
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,49833d138f624d2c917696f0d7f0a4cb
+source_paths,results\final_evaluation\20261221T015214_042057Z\evidence\v2_baseline_test\reliability.csv | results\final_evaluation\20261221T015214_042057Z\evidence\v2_baseline_test\risk_coverage.csv | results\final_evaluation\20261221T015214_042057Z\evidence\v2_baseline_test\confidence.csv | results\final_evaluation\20261221T015214_042057Z\evidence\v2_baseline_test\diagnostics.png,49833d138f624d2c917696f0d7f0a4cb
+seed,42,4f81acd2875a44bb8e1964b9e742c58a
+architecture,MobileNetV2,4f81acd2875a44bb8e1964b9e742c58a
+sha256,90b5542820a17adf67028211ac63dc09c4eb057bd0ceda675cebb7ba7e2b732b,4f81acd2875a44bb8e1964b9e742c58a
+role,champion,4f81acd2875a44bb8e1964b9e742c58a
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+)",4f81acd2875a44bb8e1964b9e742c58a
+run_id,field_v2_01/primary/mobilenetv2/seed_42,4f81acd2875a44bb8e1964b9e742c58a
+epoch,19,4f81acd2875a44bb8e1964b9e742c58a
+champion,90b5542820a17adf67028211ac63dc09c4eb057bd0ceda675cebb7ba7e2b732b,4f81acd2875a44bb8e1964b9e742c58a
+layer,features.18.0,4f81acd2875a44bb8e1964b9e742c58a
+lock,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,4f81acd2875a44bb8e1964b9e742c58a
+native,7x7,4f81acd2875a44bb8e1964b9e742c58a
+review,pending,4f81acd2875a44bb8e1964b9e742c58a
+stage4,20261221T015214_042057Z,4f81acd2875a44bb8e1964b9e742c58a
+v1,2da34a9b1d0f2e2806743cd041b0211ce79d6112a0d04e6962feb77c101d602d,4f81acd2875a44bb8e1964b9e742c58a
+dataset,field_8286529_final_seed42,4f81acd2875a44bb8e1964b9e742c58a
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,4f81acd2875a44bb8e1964b9e742c58a
+source_paths,results\xai\20261221T031414_113066Z\evidence | results\xai\20261221T031414_113066Z\COMPLETE.json,4f81acd2875a44bb8e1964b9e742c58a
+seed,123,53de6a6b5f9d43489278ed64c300c1b9
+architecture,MobileNetV2,53de6a6b5f9d43489278ed64c300c1b9
+sha256,2da34a9b1d0f2e2806743cd041b0211ce79d6112a0d04e6962feb77c101d602d,53de6a6b5f9d43489278ed64c300c1b9
+role,frozen V1 representative,53de6a6b5f9d43489278ed64c300c1b9
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+)",53de6a6b5f9d43489278ed64c300c1b9
+run_id,97566557a1374ec2bbc3ab74b9f50f1a,53de6a6b5f9d43489278ed64c300c1b9
+epoch,None,53de6a6b5f9d43489278ed64c300c1b9
+dataset,field_8286529_final_seed42,53de6a6b5f9d43489278ed64c300c1b9
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,53de6a6b5f9d43489278ed64c300c1b9
+source_paths,results\final_evaluation\20261221T015214_042057Z\evidence\v1_mobilenetv2_test\reliability.csv | results\final_evaluation\20261221T015214_042057Z\evidence\v1_mobilenetv2_test\risk_coverage.csv | results\final_evaluation\20261221T015214_042057Z\evidence\v1_mobilenetv2_test\confidence.csv | results\final_evaluation\20261221T015214_042057Z\evidence\v1_mobilenetv2_test\diagnostics.png,53de6a6b5f9d43489278ed64c300c1b9
+seed,42,6cd03171cbe74804802c0cc3541bb066
+architecture,MobileNetV2,6cd03171cbe74804802c0cc3541bb066
+sha256,90b5542820a17adf67028211ac63dc09c4eb057bd0ceda675cebb7ba7e2b732b,6cd03171cbe74804802c0cc3541bb066
+role,champion,6cd03171cbe74804802c0cc3541bb066
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+)",6cd03171cbe74804802c0cc3541bb066
+run_id,field_v2_01/primary/mobilenetv2/seed_42,6cd03171cbe74804802c0cc3541bb066
+epoch,19,6cd03171cbe74804802c0cc3541bb066
+dataset,field_8286529_final_seed42,6cd03171cbe74804802c0cc3541bb066
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,6cd03171cbe74804802c0cc3541bb066
+source_paths,results\final_evaluation\20261221T015214_042057Z\evidence\v2_mobilenetv2_test | results\final_evaluation\20261221T015214_042057Z\evidence\v2_mobilenetv2_validation | results\final_evaluation\20261221T015214_042057Z\evidence\analysis.md | results\final_evaluation\20261221T015214_042057Z\evidence\paired_bootstrap.csv | results\final_evaluation\20261221T015214_042057Z\evidence\frozen_selection.json,6cd03171cbe74804802c0cc3541bb066
+seed,42,6f8314646cde4a1fb7c29cd54a4167a5
+architecture,EfficientNetV2-B0,6f8314646cde4a1fb7c29cd54a4167a5
+sha256,184e558f13745805dc46b7666182c39a6a31505db8b34dd2e3d6268b1e8c1f78,6f8314646cde4a1fb7c29cd54a4167a5
+role,frozen V1 representative,6f8314646cde4a1fb7c29cd54a4167a5
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bicubic, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))
+)",6f8314646cde4a1fb7c29cd54a4167a5
+run_id,66408a1fd1544946a21867f95bb9ed46,6f8314646cde4a1fb7c29cd54a4167a5
+epoch,None,6f8314646cde4a1fb7c29cd54a4167a5
+dataset,field_8286529_final_seed42,6f8314646cde4a1fb7c29cd54a4167a5
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,6f8314646cde4a1fb7c29cd54a4167a5
+source_paths,results\final_evaluation\20261221T015214_042057Z\evidence\validation_stress.csv | results\final_evaluation\20261221T015214_042057Z\evidence\validation_stress.png | results\final_evaluation\20261221T015214_042057Z\evidence\mask_sample.csv,6f8314646cde4a1fb7c29cd54a4167a5
+seed,42,85d8cb6fc7f44c908c9dd9f830ed546e
+architecture,EfficientNetV2-B0,85d8cb6fc7f44c908c9dd9f830ed546e
+sha256,7978ad40103c55fff6ac40d132af8d96c87a91734ed7c5545911fb4fadfddeec,85d8cb6fc7f44c908c9dd9f830ed546e
+role,challenger,85d8cb6fc7f44c908c9dd9f830ed546e
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bicubic, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))
+)",85d8cb6fc7f44c908c9dd9f830ed546e
+run_id,field_v2_01/primary/efficientnetv2/seed_42,85d8cb6fc7f44c908c9dd9f830ed546e
+epoch,8,85d8cb6fc7f44c908c9dd9f830ed546e
+dataset,field_8286529_final_seed42,85d8cb6fc7f44c908c9dd9f830ed546e
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,85d8cb6fc7f44c908c9dd9f830ed546e
+source_paths,results\final_evaluation\20261221T015214_042057Z\evidence\validation_stress.csv | results\final_evaluation\20261221T015214_042057Z\evidence\validation_stress.png | results\final_evaluation\20261221T015214_042057Z\evidence\mask_sample.csv,85d8cb6fc7f44c908c9dd9f830ed546e
+primary_run_id,d8d222c5094e4e96aab590d9746070fe,9527ed26fa9c4a3abb4bfa6ba35ff402
+profile,efficientnetv2,9527ed26fa9c4a3abb4bfa6ba35ff402
+architecture,EfficientNetV2-B0,9527ed26fa9c4a3abb4bfa6ba35ff402
+checkpoint_sha256,7978ad40103c55fff6ac40d132af8d96c87a91734ed7c5545911fb4fadfddeec,9527ed26fa9c4a3abb4bfa6ba35ff402
+dataset,field_8286529_final_seed42,9527ed26fa9c4a3abb4bfa6ba35ff402
+lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,9527ed26fa9c4a3abb4bfa6ba35ff402
+seed,42,9527ed26fa9c4a3abb4bfa6ba35ff402
+epoch,8,9527ed26fa9c4a3abb4bfa6ba35ff402
+review,pending,9527ed26fa9c4a3abb4bfa6ba35ff402
+limitations,"AI review suggests related views across splits. Human review pending. One region, one seed, no external V2 field evaluation. Research demo only.",9527ed26fa9c4a3abb4bfa6ba35ff402
+protocol,validation macro F1 selection; locked field test; post-hoc sensitivity separate,9527ed26fa9c4a3abb4bfa6ba35ff402
+alias,v2_challenger,9527ed26fa9c4a3abb4bfa6ba35ff402
+classes,"['early_blight', 'late_blight', 'healthy']",9527ed26fa9c4a3abb4bfa6ba35ff402
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bicubic, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))
+)",9527ed26fa9c4a3abb4bfa6ba35ff402
+seed,42,99aaa109fa8a4e14b6792ce85ede271c
+architecture,EfficientNetV2-B0,99aaa109fa8a4e14b6792ce85ede271c
+sha256,184e558f13745805dc46b7666182c39a6a31505db8b34dd2e3d6268b1e8c1f78,99aaa109fa8a4e14b6792ce85ede271c
+role,frozen V1 representative,99aaa109fa8a4e14b6792ce85ede271c
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bicubic, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))
+)",99aaa109fa8a4e14b6792ce85ede271c
+run_id,66408a1fd1544946a21867f95bb9ed46,99aaa109fa8a4e14b6792ce85ede271c
+epoch,None,99aaa109fa8a4e14b6792ce85ede271c
+dataset,field_8286529_final_seed42,99aaa109fa8a4e14b6792ce85ede271c
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,99aaa109fa8a4e14b6792ce85ede271c
+source_paths,results\final_evaluation\20261221T015214_042057Z\evidence\v1_efficientnetv2_test | results\final_evaluation\20261221T015214_042057Z\evidence\v1_efficientnetv2_validation | results\final_evaluation\20261221T015214_042057Z\evidence\analysis.md | results\final_evaluation\20261221T015214_042057Z\evidence\paired_bootstrap.csv | results\final_evaluation\20261221T015214_042057Z\evidence\frozen_selection.json,99aaa109fa8a4e14b6792ce85ede271c
+seed,42,9d66bf369e14456b985ca2e551921807
+draws,2000,9d66bf369e14456b985ca2e551921807
+rule,"All 26 links, exclude entire test components touching development",9d66bf369e14456b985ca2e551921807
+dataset,field_8286529_final_seed42,9d66bf369e14456b985ca2e551921807
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,9d66bf369e14456b985ca2e551921807
+source_paths,stage6\sensitivity.csv | stage6\bootstrap.csv | stage6\exclusions.csv | stage6\proposals.csv,9d66bf369e14456b985ca2e551921807
+seed,123,a381c7fdeb0342849431c930afb4ba06
+architecture,MobileNetV2,a381c7fdeb0342849431c930afb4ba06
+sha256,2da34a9b1d0f2e2806743cd041b0211ce79d6112a0d04e6962feb77c101d602d,a381c7fdeb0342849431c930afb4ba06
+role,frozen V1 representative,a381c7fdeb0342849431c930afb4ba06
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+)",a381c7fdeb0342849431c930afb4ba06
+run_id,97566557a1374ec2bbc3ab74b9f50f1a,a381c7fdeb0342849431c930afb4ba06
+epoch,None,a381c7fdeb0342849431c930afb4ba06
+dataset,field_8286529_final_seed42,a381c7fdeb0342849431c930afb4ba06
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,a381c7fdeb0342849431c930afb4ba06
+source_paths,results\final_evaluation\20261221T015214_042057Z\evidence\v1_mobilenetv2_test | results\final_evaluation\20261221T015214_042057Z\evidence\v1_mobilenetv2_validation | results\final_evaluation\20261221T015214_042057Z\evidence\analysis.md | results\final_evaluation\20261221T015214_042057Z\evidence\paired_bootstrap.csv | results\final_evaluation\20261221T015214_042057Z\evidence\frozen_selection.json,a381c7fdeb0342849431c930afb4ba06
+seed,42,a89cff2e0aca47c88b85ba082f05a373
+architecture,EfficientNetV2-B0,a89cff2e0aca47c88b85ba082f05a373
+sha256,7978ad40103c55fff6ac40d132af8d96c87a91734ed7c5545911fb4fadfddeec,a89cff2e0aca47c88b85ba082f05a373
+role,challenger,a89cff2e0aca47c88b85ba082f05a373
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bicubic, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))
+)",a89cff2e0aca47c88b85ba082f05a373
+run_id,field_v2_01/primary/efficientnetv2/seed_42,a89cff2e0aca47c88b85ba082f05a373
+epoch,8,a89cff2e0aca47c88b85ba082f05a373
+dataset,field_8286529_final_seed42,a89cff2e0aca47c88b85ba082f05a373
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,a89cff2e0aca47c88b85ba082f05a373
+source_paths,results\final_evaluation\20261221T015214_042057Z\evidence\v2_efficientnetv2_test\reliability.csv | results\final_evaluation\20261221T015214_042057Z\evidence\v2_efficientnetv2_test\risk_coverage.csv | results\final_evaluation\20261221T015214_042057Z\evidence\v2_efficientnetv2_test\confidence.csv | results\final_evaluation\20261221T015214_042057Z\evidence\v2_efficientnetv2_test\diagnostics.png,a89cff2e0aca47c88b85ba082f05a373
+seed,42,bd3d79bbfa214effacb260426856a682
+architecture,Custom CNN,bd3d79bbfa214effacb260426856a682
+sha256,cc1fbf508590d04d79566480adcadd1954592dd8208e823cd226aefbd466b09c,bd3d79bbfa214effacb260426856a682
+role,frozen V1 representative,bd3d79bbfa214effacb260426856a682
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+)",bd3d79bbfa214effacb260426856a682
+run_id,6c1aaba73f8a4f32b3965a7b3b70c75f,bd3d79bbfa214effacb260426856a682
+epoch,None,bd3d79bbfa214effacb260426856a682
+dataset,field_8286529_final_seed42,bd3d79bbfa214effacb260426856a682
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,bd3d79bbfa214effacb260426856a682
+source_paths,results\final_evaluation\20261221T015214_042057Z\evidence\v1_baseline_test\reliability.csv | results\final_evaluation\20261221T015214_042057Z\evidence\v1_baseline_test\risk_coverage.csv | results\final_evaluation\20261221T015214_042057Z\evidence\v1_baseline_test\confidence.csv | results\final_evaluation\20261221T015214_042057Z\evidence\v1_baseline_test\diagnostics.png,bd3d79bbfa214effacb260426856a682
+backbone_lr,2e-05,c12d19486ce5478db82236377c59506a
+batch,32,c12d19486ce5478db82236377c59506a
+betas,"[0.9, 0.999]",c12d19486ce5478db82236377c59506a
+class_weights,None,c12d19486ce5478db82236377c59506a
+dropout,0.3,c12d19486ce5478db82236377c59506a
+epoch_seed,seed + epoch,c12d19486ce5478db82236377c59506a
+epochs,20,c12d19486ce5478db82236377c59506a
+eps,1e-08,c12d19486ce5478db82236377c59506a
+head_epochs,3,c12d19486ce5478db82236377c59506a
+head_lr,0.001,c12d19486ce5478db82236377c59506a
+hflip,0.5,c12d19486ce5478db82236377c59506a
+initialization_seed,42,c12d19486ce5478db82236377c59506a
+jitter,"[0.1, 0.1, 0.06]",c12d19486ce5478db82236377c59506a
+optimizer,AdamW,c12d19486ce5478db82236377c59506a
+patience,4,c12d19486ce5478db82236377c59506a
+precision,fp16 autocast + GradScaler,c12d19486ce5478db82236377c59506a
+rotation,10,c12d19486ce5478db82236377c59506a
+sampler,uniform shuffle,c12d19486ce5478db82236377c59506a
+scratch_lr,0.001,c12d19486ce5478db82236377c59506a
+selection,"max validation macro F1, earliest tie",c12d19486ce5478db82236377c59506a
+size,224,c12d19486ce5478db82236377c59506a
+smoothing,0.05,c12d19486ce5478db82236377c59506a
+tune_head_lr,0.0002,c12d19486ce5478db82236377c59506a
+weight_decay,0.001,c12d19486ce5478db82236377c59506a
+workers,2,c12d19486ce5478db82236377c59506a
+seed,42,c12d19486ce5478db82236377c59506a
+architecture,MobileNetV2,c12d19486ce5478db82236377c59506a
+sha256,90b5542820a17adf67028211ac63dc09c4eb057bd0ceda675cebb7ba7e2b732b,c12d19486ce5478db82236377c59506a
+role,champion,c12d19486ce5478db82236377c59506a
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+)",c12d19486ce5478db82236377c59506a
+run_id,field_v2_01/primary/mobilenetv2/seed_42,c12d19486ce5478db82236377c59506a
+epoch,19,c12d19486ce5478db82236377c59506a
+best_epoch,19,c12d19486ce5478db82236377c59506a
+stopped_early,False,c12d19486ce5478db82236377c59506a
+epochs_completed,20,c12d19486ce5478db82236377c59506a
+dataset,field_8286529_final_seed42,c12d19486ce5478db82236377c59506a
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,c12d19486ce5478db82236377c59506a
+source_paths,training\field_v2_01\primary\mobilenetv2\seed_42,c12d19486ce5478db82236377c59506a
+seed,42,c4d9b40a52864efd8f3e7a8f258b4d27
+architecture,EfficientNetV2-B0,c4d9b40a52864efd8f3e7a8f258b4d27
+sha256,184e558f13745805dc46b7666182c39a6a31505db8b34dd2e3d6268b1e8c1f78,c4d9b40a52864efd8f3e7a8f258b4d27
+role,frozen V1 representative,c4d9b40a52864efd8f3e7a8f258b4d27
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bicubic, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))
+)",c4d9b40a52864efd8f3e7a8f258b4d27
+run_id,66408a1fd1544946a21867f95bb9ed46,c4d9b40a52864efd8f3e7a8f258b4d27
+epoch,None,c4d9b40a52864efd8f3e7a8f258b4d27
+dataset,field_8286529_final_seed42,c4d9b40a52864efd8f3e7a8f258b4d27
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,c4d9b40a52864efd8f3e7a8f258b4d27
+source_paths,results\v1_field_baseline\20261220T231610_958680Z\efficientnetv2 | results\v1_field_baseline\20261220T231610_958680Z\provenance.json,c4d9b40a52864efd8f3e7a8f258b4d27
+seed,42,c663c74d1e5c4c5fbf3bb90992af0d2c
+architecture,EfficientNetV2-B0,c663c74d1e5c4c5fbf3bb90992af0d2c
+sha256,7978ad40103c55fff6ac40d132af8d96c87a91734ed7c5545911fb4fadfddeec,c663c74d1e5c4c5fbf3bb90992af0d2c
+role,challenger,c663c74d1e5c4c5fbf3bb90992af0d2c
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bicubic, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))
+)",c663c74d1e5c4c5fbf3bb90992af0d2c
+run_id,field_v2_01/primary/efficientnetv2/seed_42,c663c74d1e5c4c5fbf3bb90992af0d2c
+epoch,8,c663c74d1e5c4c5fbf3bb90992af0d2c
+dataset,field_8286529_final_seed42,c663c74d1e5c4c5fbf3bb90992af0d2c
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,c663c74d1e5c4c5fbf3bb90992af0d2c
+source_paths,results\final_evaluation\20261221T015214_042057Z\evidence\v2_efficientnetv2_test | results\final_evaluation\20261221T015214_042057Z\evidence\v2_efficientnetv2_validation | results\final_evaluation\20261221T015214_042057Z\evidence\analysis.md | results\final_evaluation\20261221T015214_042057Z\evidence\paired_bootstrap.csv | results\final_evaluation\20261221T015214_042057Z\evidence\frozen_selection.json,c663c74d1e5c4c5fbf3bb90992af0d2c
+seed,42,ca82224e10a5465fa44e2818f2c03178
+architecture,EfficientNetV2-B0,ca82224e10a5465fa44e2818f2c03178
+sha256,184e558f13745805dc46b7666182c39a6a31505db8b34dd2e3d6268b1e8c1f78,ca82224e10a5465fa44e2818f2c03178
+role,frozen V1 representative,ca82224e10a5465fa44e2818f2c03178
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bicubic, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))
+)",ca82224e10a5465fa44e2818f2c03178
+run_id,66408a1fd1544946a21867f95bb9ed46,ca82224e10a5465fa44e2818f2c03178
+epoch,None,ca82224e10a5465fa44e2818f2c03178
+dataset,field_8286529_final_seed42,ca82224e10a5465fa44e2818f2c03178
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,ca82224e10a5465fa44e2818f2c03178
+source_paths,results\final_evaluation\20261221T015214_042057Z\evidence\v1_efficientnetv2_test\reliability.csv | results\final_evaluation\20261221T015214_042057Z\evidence\v1_efficientnetv2_test\risk_coverage.csv | results\final_evaluation\20261221T015214_042057Z\evidence\v1_efficientnetv2_test\confidence.csv | results\final_evaluation\20261221T015214_042057Z\evidence\v1_efficientnetv2_test\diagnostics.png,ca82224e10a5465fa44e2818f2c03178
+backbone_lr,2e-05,d8d222c5094e4e96aab590d9746070fe
+batch,32,d8d222c5094e4e96aab590d9746070fe
+betas,"[0.9, 0.999]",d8d222c5094e4e96aab590d9746070fe
+class_weights,None,d8d222c5094e4e96aab590d9746070fe
+dropout,0.3,d8d222c5094e4e96aab590d9746070fe
+epoch_seed,seed + epoch,d8d222c5094e4e96aab590d9746070fe
+epochs,20,d8d222c5094e4e96aab590d9746070fe
+eps,1e-08,d8d222c5094e4e96aab590d9746070fe
+head_epochs,3,d8d222c5094e4e96aab590d9746070fe
+head_lr,0.001,d8d222c5094e4e96aab590d9746070fe
+hflip,0.5,d8d222c5094e4e96aab590d9746070fe
+initialization_seed,42,d8d222c5094e4e96aab590d9746070fe
+jitter,"[0.1, 0.1, 0.06]",d8d222c5094e4e96aab590d9746070fe
+optimizer,AdamW,d8d222c5094e4e96aab590d9746070fe
+patience,4,d8d222c5094e4e96aab590d9746070fe
+precision,fp16 autocast + GradScaler,d8d222c5094e4e96aab590d9746070fe
+rotation,10,d8d222c5094e4e96aab590d9746070fe
+sampler,uniform shuffle,d8d222c5094e4e96aab590d9746070fe
+scratch_lr,0.001,d8d222c5094e4e96aab590d9746070fe
+selection,"max validation macro F1, earliest tie",d8d222c5094e4e96aab590d9746070fe
+size,224,d8d222c5094e4e96aab590d9746070fe
+smoothing,0.05,d8d222c5094e4e96aab590d9746070fe
+tune_head_lr,0.0002,d8d222c5094e4e96aab590d9746070fe
+weight_decay,0.001,d8d222c5094e4e96aab590d9746070fe
+workers,2,d8d222c5094e4e96aab590d9746070fe
+seed,42,d8d222c5094e4e96aab590d9746070fe
+architecture,EfficientNetV2-B0,d8d222c5094e4e96aab590d9746070fe
+sha256,7978ad40103c55fff6ac40d132af8d96c87a91734ed7c5545911fb4fadfddeec,d8d222c5094e4e96aab590d9746070fe
+role,challenger,d8d222c5094e4e96aab590d9746070fe
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bicubic, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))
+)",d8d222c5094e4e96aab590d9746070fe
+run_id,field_v2_01/primary/efficientnetv2/seed_42,d8d222c5094e4e96aab590d9746070fe
+epoch,8,d8d222c5094e4e96aab590d9746070fe
+best_epoch,8,d8d222c5094e4e96aab590d9746070fe
+stopped_early,True,d8d222c5094e4e96aab590d9746070fe
+epochs_completed,12,d8d222c5094e4e96aab590d9746070fe
+dataset,field_8286529_final_seed42,d8d222c5094e4e96aab590d9746070fe
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,d8d222c5094e4e96aab590d9746070fe
+source_paths,training\field_v2_01\primary\efficientnetv2\seed_42,d8d222c5094e4e96aab590d9746070fe
+seed,42,df1bad16f39246c19e9e6914893c3c0c
+architecture,Custom CNN,df1bad16f39246c19e9e6914893c3c0c
+sha256,cc1fbf508590d04d79566480adcadd1954592dd8208e823cd226aefbd466b09c,df1bad16f39246c19e9e6914893c3c0c
+role,frozen V1 representative,df1bad16f39246c19e9e6914893c3c0c
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+)",df1bad16f39246c19e9e6914893c3c0c
+run_id,6c1aaba73f8a4f32b3965a7b3b70c75f,df1bad16f39246c19e9e6914893c3c0c
+epoch,None,df1bad16f39246c19e9e6914893c3c0c
+dataset,field_8286529_final_seed42,df1bad16f39246c19e9e6914893c3c0c
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,df1bad16f39246c19e9e6914893c3c0c
+source_paths,results\v1_field_baseline\20261220T231610_958680Z\baseline | results\v1_field_baseline\20261220T231610_958680Z\provenance.json,df1bad16f39246c19e9e6914893c3c0c
+seed,123,e0968d462d044511b3e4173c36ac0e85
+architecture,MobileNetV2,e0968d462d044511b3e4173c36ac0e85
+sha256,2da34a9b1d0f2e2806743cd041b0211ce79d6112a0d04e6962feb77c101d602d,e0968d462d044511b3e4173c36ac0e85
+role,frozen V1 representative,e0968d462d044511b3e4173c36ac0e85
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+)",e0968d462d044511b3e4173c36ac0e85
+run_id,97566557a1374ec2bbc3ab74b9f50f1a,e0968d462d044511b3e4173c36ac0e85
+epoch,None,e0968d462d044511b3e4173c36ac0e85
+dataset,field_8286529_final_seed42,e0968d462d044511b3e4173c36ac0e85
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,e0968d462d044511b3e4173c36ac0e85
+source_paths,results\v1_field_baseline\20261220T231610_958680Z\mobilenetv2 | results\v1_field_baseline\20261220T231610_958680Z\provenance.json,e0968d462d044511b3e4173c36ac0e85
+seed,42,e3bf9996b3c64764bb5eb1957bc7e0f4
+architecture,Custom CNN,e3bf9996b3c64764bb5eb1957bc7e0f4
+sha256,cc1fbf508590d04d79566480adcadd1954592dd8208e823cd226aefbd466b09c,e3bf9996b3c64764bb5eb1957bc7e0f4
+role,frozen V1 representative,e3bf9996b3c64764bb5eb1957bc7e0f4
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+)",e3bf9996b3c64764bb5eb1957bc7e0f4
+run_id,6c1aaba73f8a4f32b3965a7b3b70c75f,e3bf9996b3c64764bb5eb1957bc7e0f4
+epoch,None,e3bf9996b3c64764bb5eb1957bc7e0f4
+dataset,field_8286529_final_seed42,e3bf9996b3c64764bb5eb1957bc7e0f4
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,e3bf9996b3c64764bb5eb1957bc7e0f4
+source_paths,results\final_evaluation\20261221T015214_042057Z\evidence\v1_baseline_test | results\final_evaluation\20261221T015214_042057Z\evidence\v1_baseline_validation | results\final_evaluation\20261221T015214_042057Z\evidence\analysis.md | results\final_evaluation\20261221T015214_042057Z\evidence\paired_bootstrap.csv | results\final_evaluation\20261221T015214_042057Z\evidence\frozen_selection.json,e3bf9996b3c64764bb5eb1957bc7e0f4
+seed,123,e9d28011506242cf96cdde98835ad319
+architecture,MobileNetV2,e9d28011506242cf96cdde98835ad319
+sha256,2da34a9b1d0f2e2806743cd041b0211ce79d6112a0d04e6962feb77c101d602d,e9d28011506242cf96cdde98835ad319
+role,frozen V1 representative,e9d28011506242cf96cdde98835ad319
+preprocessing,"Compose(
+    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)
+    ToTensor()
+    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+)",e9d28011506242cf96cdde98835ad319
+run_id,97566557a1374ec2bbc3ab74b9f50f1a,e9d28011506242cf96cdde98835ad319
+epoch,None,e9d28011506242cf96cdde98835ad319
+dataset,field_8286529_final_seed42,e9d28011506242cf96cdde98835ad319
+split_lock_sha256,a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649,e9d28011506242cf96cdde98835ad319
+source_paths,results\final_evaluation\20261221T015214_042057Z\evidence\validation_stress.csv | results\final_evaluation\20261221T015214_042057Z\evidence\validation_stress.png | results\final_evaluation\20261221T015214_042057Z\evidence\mask_sample.csv,e9d28011506242cf96cdde98835ad319
