@@ -19,11 +19,14 @@ from src.application.dashboard import research, robustness_page, about
 
 torch.set_num_threads(2)
 st.html(Path(__file__).parent / "src/application/style.css")
+from src.application.field_dashboard import field_page
+
 pages = [
     st.Page(analyze, title="Leaf analysis", icon=":material/center_focus_strong:", default=True),
     st.Page(lambda: analyze(True), title="Compare models", url_path="compare", icon=":material/compare:"),
-    st.Page(research, title="Research", url_path="research", icon=":material/bar_chart:"),
-    st.Page(robustness_page, title="Robustness", url_path="robustness", icon=":material/tune:"),
+    st.Page(field_page, title="V2 field study", url_path="field", icon=":material/eco:"),
+    st.Page(research, title="V1 research", url_path="research", icon=":material/bar_chart:"),
+    st.Page(robustness_page, title="V1 robustness", url_path="robustness", icon=":material/tune:"),
     st.Page(about, title="About", url_path="about", icon=":material/info:"),
 ]
 nav = st.navigation(pages, position="hidden")
@@ -42,5 +45,5 @@ with st.sidebar:
     st.caption("Automatic checks MLflow first, then the verified checkpoint.")
     st.divider()
     st.markdown("**New Giza University**")
-    st.caption("Academic prototype · PlantVillage")
+    st.caption("Research demo only · Related views under review. No independent V2 field validation.")
 nav.run()

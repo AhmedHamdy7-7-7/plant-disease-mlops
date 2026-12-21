@@ -1,0 +1,29 @@
+{
+  "shapes": {
+    "features.7.conv.0.0": [
+      192,
+      28,
+      28
+    ],
+    "features.14.conv.0.0": [
+      576,
+      14,
+      14
+    ],
+    "features.18.0": [
+      1280,
+      7,
+      7
+    ]
+  },
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "torch": "2.12.1+cu126",
+  "seed": 42,
+  "checkpoint": "90b5542820a17adf67028211ac63dc09c4eb057bd0ceda675cebb7ba7e2b732b",
+  "lock": "a00dc871a3e10468109cd57b89bf4dc5f9320a5e2c2f2174ab88b547b62f5649",
+  "archived_notebook": "8ea97f7e7918a10326f2b591ff481822917e465b581d02dae4064a203248de9f",
+  "exact_reference_maps": 30,
+  "state_logits_hooks": "passed",
+  "threads": 4,
+  "transform": "Compose(\n    Resize(size=[224, 224], interpolation=bilinear, max_size=None, antialias=True)\n    ToTensor()\n    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])\n)"
+}

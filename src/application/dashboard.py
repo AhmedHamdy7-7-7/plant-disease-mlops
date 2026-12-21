@@ -186,7 +186,11 @@ def robustness_page():
 
 def about():
     heading("About PotatoVision AI", "Explainable Potato Leaf Disease Intelligence")
-    with section("New Giza University", "people"):
+    with section("V2 field study", "field_intro"):
+        st.write("Ahmed Hamdy · Field revision. MobileNetV2 is the default demonstration model. "
+                 "Related photographs may cross partitions. The exploratory exclusions cannot correct "
+                 "possible training and validation overlap. Independent field evaluation remains necessary.")
+    with section("New Giza University · Original V1 study", "people"):
         st.markdown("**Leakage-Aware Evaluation and Explainability of Transfer-Learning CNNs for "
                     "Potato Leaf Disease Classification Using PlantVillage**")
         st.write("Ahmed Hamdy — 202302093  ·  Yasin Abdallah — 202302084")

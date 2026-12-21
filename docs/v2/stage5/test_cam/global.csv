@@ -1,0 +1,4 @@
+label,correct,constants,mean_intensity,native
+early_blight,408,0,0.41619510963590706,"(7, 7)"
+late_blight,405,0,0.23269145049732987,"(7, 7)"
+healthy,408,0,0.5259236259678416,"(7, 7)"
